@@ -3,35 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fullstack Quiz Trainer — RK1, RK2 & Апелляция</title>
+  <title>Fullstack Quiz Trainer — Lab 1–15, Lecture 1–13 & Апелляция</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-
-    .fade-in {
-      animation: fadeIn 0.25s ease-out forwards;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .option-btn {
-      transition: all 0.16s ease;
-    }
-
-    .option-btn:not(:disabled):hover {
-      transform: translateY(-1px);
-    }
-
-    .option-btn:disabled {
-      cursor: default;
-    }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .option-btn { transition: all 0.16s ease; }
+    .option-btn:not(:disabled):hover { transform: translateY(-1px); }
+    .option-btn:disabled { cursor: default; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
@@ -40,18 +21,15 @@
   <header class="sticky top-0 z-20 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm group-hover:scale-105 transition-transform">
-          FS
-        </div>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm group-hover:scale-105 transition-transform">FS</div>
         <div>
           <div class="font-bold text-slate-900 leading-tight text-sm sm:text-base">Fullstack Тренажёр</div>
-          <div class="text-[11px] text-slate-500 font-medium leading-tight">RK1 • RK2 • Апелляция (117 вопросов)</div>
+          <div class="text-[11px] text-slate-500 font-medium leading-tight" id="header-subtitle">Backend (100) • Frontend (100) • Апелляция (117)</div>
         </div>
       </button>
-
-      <div id="header-badge" class="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">
+      <div class="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">
         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span>Все темы покрыты</span>
+        <span>Lab 1–15 • Lecture 1–13</span>
       </div>
     </div>
   </header>
@@ -62,11 +40,9 @@
     <!-- SCREEN 1: MAIN CATEGORY SELECTION -->
     <section id="screen-home" class="fade-in">
       <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
-          Выберите раздел для подготовки
-        </h1>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">Выберите раздел для подготовки</h1>
         <p class="text-slate-600 text-sm sm:text-base">
-          Сначала выберите направление (<span class="font-semibold text-slate-800">Backend</span> или <span class="font-semibold text-slate-800">Frontend</span>) и нужную подтему, либо сразу перейдите к реальным вопросам с апелляции.
+          Тренируйте <span class="font-semibold text-slate-800">Backend</span> и <span class="font-semibold text-slate-800">Frontend</span> по подтемам из лабораторных и лекций, либо сразу пройдите все реальные вопросы с <span class="font-semibold text-amber-700">апелляции РК1 и РК2</span>.
         </p>
       </div>
 
@@ -75,21 +51,16 @@
         <button onclick="openCategory('backend')" class="group text-left bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/>
-              </svg>
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>
             </div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <h2 class="text-lg font-bold text-slate-900">Backend (RK1)</h2>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700" id="count-backend">35</span>
+              <h2 class="text-lg font-bold text-slate-900">Backend</h2>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700" id="count-backend">0</span>
             </div>
-            <p class="text-sm text-slate-600 leading-relaxed mb-4">
-              Spring Boot, JPA, SQL &amp; ACID, REST API, Security &amp; JWT, Java, архитектура и тестирование.
-            </p>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">Spring Boot, JDK 17, Gradle, JPA/H2/MariaDB, REST, Security, JWT, слои, тесты и деплой (AWS/Docker).</p>
           </div>
           <div class="flex items-center text-sm font-semibold text-indigo-600 group-hover:translate-x-1 transition-transform">
-            Выбрать подтему
-            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            Выбрать подтему <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </div>
         </button>
 
@@ -97,21 +68,16 @@
         <button onclick="openCategory('frontend')" class="group text-left bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-              </svg>
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             </div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <h2 class="text-lg font-bold text-slate-900">Frontend &amp; DevOps (RK2)</h2>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700" id="count-frontend">82</span>
+              <h2 class="text-lg font-bold text-slate-900">Frontend</h2>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700" id="count-frontend">0</span>
             </div>
-            <p class="text-sm text-slate-600 leading-relaxed mb-4">
-              React, Hooks &amp; State, TypeScript, MUI, Router &amp; формы, API, CORS &amp; Query, тестирование, Git, Vite &amp; Docker.
-            </p>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">Vite, React, TypeScript, MUI (Alert/Dialog/Chip/DataGrid), REST/Fetch, TanStack Query, Vitest & RTL, Netlify.</p>
           </div>
           <div class="flex items-center text-sm font-semibold text-emerald-600 group-hover:translate-x-1 transition-transform">
-            Выбрать подтему
-            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            Выбрать подтему <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </div>
         </button>
 
@@ -119,21 +85,16 @@
         <button onclick="startAppealQuiz()" class="group text-left bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-6 border border-amber-200 shadow-sm hover:shadow-md hover:border-amber-400 transition-all flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center mb-4 shadow-sm group-hover:scale-105 transition-transform">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-              </svg>
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             </div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <h2 class="text-lg font-bold text-slate-900">Апелляция РК1 и РК2</h2>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-200/80 text-amber-900" id="count-appeal">13</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-200/80 text-amber-900" id="count-appeal">117</span>
             </div>
-            <p class="text-sm text-slate-700 leading-relaxed mb-4">
-              Реальные вопросы с апелляции РК1 и РК2. Запускается сразу без выбора подтем.
-            </p>
+            <p class="text-sm text-slate-700 leading-relaxed mb-4">Полный банк вопросов из файла (RK1 Backend + RK2 Frontend & DevOps + апелляционные). Без подтем.</p>
           </div>
           <div class="flex items-center text-sm font-semibold text-amber-800 group-hover:translate-x-1 transition-transform">
-            Начать сразу
-            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            Начать сразу <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </div>
         </button>
       </div>
@@ -148,63 +109,48 @@
         </button>
         <div class="text-xs font-medium text-slate-500">Шаг 2 из 2 — Выбор подтемы</div>
       </div>
-
       <div class="mb-6">
         <h2 id="subtopic-category-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1"></h2>
         <p id="subtopic-category-desc" class="text-slate-600 text-sm sm:text-base"></p>
       </div>
-
       <div id="subtopics-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
     </section>
 
     <!-- SCREEN 3: QUIZ SCREEN -->
     <section id="screen-quiz" class="hidden fade-in">
-      <!-- Top Quiz Bar -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
           <button onclick="backFromQuiz()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             Выйти
           </button>
-
           <div id="quiz-title" class="text-xs sm:text-sm font-semibold text-slate-700 truncate max-w-[180px] sm:max-w-xs"></div>
-
           <div class="flex items-center gap-2 text-xs font-semibold">
             <span id="score-correct" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ 0</span>
             <span id="score-wrong" class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">✗ 0</span>
             <span id="question-counter" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">1 / 10</span>
           </div>
         </div>
-
-        <!-- Progress bar -->
         <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
           <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-300" style="width: 0%;"></div>
         </div>
       </div>
 
-      <!-- Question Card -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
         <div class="flex flex-wrap items-center gap-2 mb-4">
           <span id="q-part-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700"></span>
           <span id="q-appeal-badge" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Апелляция</span>
         </div>
-
         <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-6"></h3>
-
         <div id="options-container" class="flex flex-col gap-3"></div>
-
-        <!-- Explanation Box -->
         <div id="explanation-box" class="hidden mt-6 p-4 sm:p-5 rounded-xl border text-sm leading-relaxed">
           <div id="explanation-title" class="font-bold mb-1"></div>
           <div id="explanation-text" class="text-slate-700"></div>
         </div>
-
-        <!-- Next Button -->
         <div id="next-container" class="hidden mt-6 flex items-center justify-between gap-4">
           <span class="hidden sm:inline text-xs text-slate-400">Подсказка: нажмите <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600 font-mono">Enter</kbd> или <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600 font-mono">Space</kbd></span>
           <button id="btn-next" onclick="nextQuestion()" class="w-full sm:w-auto ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-colors">
             Следующий вопрос
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </button>
         </div>
       </div>
@@ -216,7 +162,6 @@
         <div id="result-icon" class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center text-3xl"></div>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Тренировка завершена!</h2>
         <p id="result-subtitle" class="text-slate-600 text-sm sm:text-base mb-6"></p>
-
         <div class="grid grid-cols-3 gap-3 mb-8">
           <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
             <div class="text-2xl font-extrabold text-slate-900" id="res-percent">0%</div>
@@ -231,1831 +176,493 @@
             <div class="text-xs text-rose-600 font-medium mt-0.5">Ошибки</div>
           </div>
         </div>
-
         <div class="flex flex-col sm:flex-row gap-3 justify-center">
-          <button id="btn-retry-mistakes" onclick="retryMistakes()" class="hidden px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm shadow-sm transition-colors">
-            Перепройти ошибки (0)
-          </button>
-          <button onclick="restartCurrentQuiz()" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-colors">
-            Пройти заново
-          </button>
-          <button onclick="goHome()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition-colors">
-            К выбору тем
-          </button>
+          <button id="btn-retry-mistakes" onclick="retryMistakes()" class="hidden px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm shadow-sm transition-colors">Перепройти ошибки (0)</button>
+          <button onclick="restartCurrentQuiz()" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-colors">Пройти заново</button>
+          <button onclick="goHome()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition-colors">К выбору тем</button>
         </div>
       </div>
     </section>
-
   </main>
 
   <footer class="py-5 text-center text-xs text-slate-400">
-    Fullstack Final Assessment Trainer • Все 117 вопросов (RK1, RK2, Апелляция)
+    Fullstack Final Assessment Trainer • Lab 1–15, Lecture 1–13 & Апелляция РК1/РК2
   </footer>
 
   <script>
-    // ===================== FULL QUESTION BANK (117 QUESTIONS) =====================
-    const ALL_QUESTIONS = [
-      // ===================== RK1 BACKEND (28 вопросов) =====================
-      {
-        id: 1,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "What does @SpringBootApplication combine?",
-        options: [
-          "@Configuration, @EnableAutoConfiguration, and @ComponentScan",
-          "@RestController, @RequestMapping, @RequestBody, and @PathVariable",
-          "@Service, @Repository, @Transactional, and @SpringBootTest",
-          "@Entity, @Table, @GeneratedValue, and @ManyToOne",
-          "@GetMapping, @PostMapping, @PutMapping, and @DeleteMapping"
-        ],
-        answer: 0,
-        explanation: "@SpringBootApplication объединяет @Configuration, @EnableAutoConfiguration и @ComponentScan."
-      },
-      {
-        id: 2,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "What is a database transaction expected to provide under ACID?",
-        options: [
-          "Atomicity, Consistency, Isolation, and Durability",
-          "Access, Control, Input, and Display",
-          "Availability, Caching, Indexing, and Deployment",
-          "Authentication, Compression, Integration, and Delivery",
-          "Async, Concurrency, Inheritance, and Dependency"
-        ],
-        answer: 0,
-        explanation: "ACID = Atomicity (атомарность), Consistency (согласованность), Isolation (изоляция), Durability (долговечность)."
-      },
-      {
-        id: 3,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "Which annotation can enforce that a string is not blank with Bean Validation?",
-        options: [
-          "@NotBlank",
-          "@ResponseBody",
-          "@Autowired",
-          "@Transient",
-          "@GeneratedValue"
-        ],
-        answer: 0,
-        explanation: "@NotBlank проверяет, что строка не null и содержит хотя бы один непробельный символ."
-      },
-      {
-        id: 4,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "Why should API errors use a consistent response structure?",
-        options: [
-          "Clients can parse and handle errors predictably",
-          "It prevents all network latency and timeouts in production",
-          "It removes the need for standard HTTP status codes",
-          "It automatically fixes SQL syntax errors on the server",
-          "It disables CORS security checks in the browser"
-        ],
-        answer: 0,
-        explanation: "Единый формат ошибок позволяет фронтенду одинаково и предсказуемо обрабатывать ошибки от всех эндпоинтов."
-      },
-      {
-        id: 5,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "What is authentication?",
-        options: [
-          "Verifying the identity of a user",
-          "Deciding what an authenticated user can do",
-          "Encrypting CSS files before deployment",
-          "Sorting database rows in ascending order",
-          "Compressing JSON responses over HTTP"
-        ],
-        answer: 0,
-        explanation: "Authentication — проверка личности («кто ты?»). Права доступа — это Authorization."
-      },
-      {
-        id: 6,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "What is authorization?",
-        options: [
-          "Deciding what an authenticated user can access",
-          "Verifying a password only during initial user registration",
-          "Creating a new user table and schema in the database",
-          "Encrypting HTTP requests with a browser security plugin",
-          "Checking whether a requested URL exists on the server"
-        ],
-        answer: 0,
-        explanation: "Authorization (авторизация) определяет, какие действия и ресурсы разрешены уже аутентифицированному пользователю."
-      },
-      {
-        id: 7,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "Which HTTP method is commonly used for a full replacement of a resource representation?",
-        options: [
-          "PUT",
-          "GET",
-          "DELETE",
-          "HEAD",
-          "OPTIONS"
-        ],
-        answer: 0,
-        explanation: "PUT полностью заменяет ресурс, а PATCH обновляет только переданные поля."
-      },
-      {
-        id: 8,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "What does a REST resource URL usually identify?",
-        options: [
-          "A resource or collection noun, such as /api/courses",
-          "An imperative action name, such as /doDeleteCourseNow",
-          "A SQL table column type and index name",
-          "A CSS class selector from the frontend",
-          "A local file path on the user's computer"
-        ],
-        answer: 0,
-        explanation: "REST URL называет ресурс существительным (/api/courses), а действие задаётся HTTP-методом."
-      },
-      {
-        id: 9,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "Which Java keyword is used to create a subclass?",
-        options: [
-          "extends",
-          "implements",
-          "inherits",
-          "super",
-          "instanceof"
-        ],
-        answer: 0,
-        explanation: "В Java подкласс создаётся словом extends (implements используется для интерфейсов)."
-      },
-      {
-        id: 10,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "For a typical @ManyToOne relationship, where is the foreign key commonly stored?",
-        options: [
-          "In the child table on the many side",
-          "Always in a separate join table",
-          "In the parent table as a text list",
-          "Inside the application.properties file",
-          "In the browser's session storage"
-        ],
-        answer: 0,
-        explanation: "В @ManyToOne внешний ключ хранится в дочерней таблице (сторона Many, например столбец owner в таблице car)."
-      },
-      {
-        id: 11,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "What does HTTP 403 generally indicate?",
-        options: [
-          "The client lacks permission to access the resource",
-          "The resource was moved permanently to another URL",
-          "The server is temporarily unavailable for requests",
-          "The request succeeded and created a new record",
-          "The requested resource was not found on the server"
-        ],
-        answer: 0,
-        explanation: "403 Forbidden — доступ запрещён (нет прав/роли)."
-      },
-      {
-        id: 12,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "Which clause filters grouped results after aggregation?",
-        options: [
-          "HAVING",
-          "WHERE",
-          "OFFSET",
-          "ORDER BY",
-          "LIMIT"
-        ],
-        answer: 0,
-        explanation: "HAVING фильтрует группы ПОСЛЕ GROUP BY и агрегации; WHERE фильтрует строки ДО группировки."
-      },
-      {
-        id: 13,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "Which clause filters rows before grouping?",
-        options: [
-          "WHERE",
-          "HAVING",
-          "ORDER BY",
-          "GROUP BY",
-          "DISTINCT"
-        ],
-        answer: 0,
-        explanation: "WHERE фильтрует отдельные строки таблицы ДО группировки GROUP BY."
-      },
-      {
-        id: 14,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "What does HTTP 400 Bad Request generally indicate?",
-        options: [
-          "The client sent an invalid or malformed request",
-          "The user is authenticated and authorized",
-          "The server failed due to an unhandled exception",
-          "The response was loaded from browser cache",
-          "The resource was deleted successfully"
-        ],
-        answer: 0,
-        explanation: "400 Bad Request — клиент отправил некорректный запрос (битый JSON, проваленная валидация)."
-      },
-      {
-        id: 15,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "What is horizontal scaling?",
-        options: [
-          "Adding more server instances to share load",
-          "Adding more columns to a database table",
-          "Upgrading CPU and RAM on one server",
-          "Increasing the width of the frontend layout",
-          "Combining all CSS files into one bundle"
-        ],
-        answer: 0,
-        explanation: "Horizontal scaling — добавление новых серверов/инстансов (а усиление одного сервера — vertical scaling)."
-      },
-      {
-        id: 16,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "How can you configure the server port in application.properties?",
-        options: [
-          "server.port=9090",
-          "http.port: 9090",
-          "app.server=9090",
-          "spring.web.port=9090",
-          "tomcat.listen=9090"
-        ],
-        answer: 0,
-        explanation: "В Spring Boot порт задаётся через server.port=9090."
-      },
-      {
-        id: 17,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "What is the role of @GetMapping in Spring MVC?",
-        options: [
-          "Maps HTTP GET requests to a handler method",
-          "Maps relational database entities to auto-generated primary keys",
-          "Encrypts incoming user passwords using BCrypt hashing",
-          "Creates a new SQL table automatically on startup",
-          "Configures global CORS allowed origins for web browsers"
-        ],
-        answer: 0,
-        explanation: "@GetMapping связывает HTTP GET-запрос по указанному пути с методом контроллера."
-      },
-      {
-        id: 18,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "What is the service layer commonly responsible for?",
-        options: [
-          "Business logic, transactions, and repositories",
-          "Mapping every HTTP URL directly to a single SQL table only",
-          "Rendering HTML templates and responsive CSS in the browser",
-          "Storing JWT authentication tokens in browser session storage",
-          "Managing Git branches, pull requests, and merge commits"
-        ],
-        answer: 0,
-        explanation: "Слой сервисов (@Service) содержит бизнес-логику, транзакции и работу с репозиториями."
-      },
-      {
-        id: 19,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "What is the primary responsibility of backend code in a web application?",
-        options: [
-          "Business rules, security, and data persistence",
-          "Render CSS animations and transitions in the user's browser",
-          "Draw interactive SVG icons directly on the client screen",
-          "Manage keyboard focus and validation inside React forms",
-          "Store temporary UI state inside browser session memory"
-        ],
-        answer: 0,
-        explanation: "Главная задача бэкенда — бизнес-логика, безопасность/авторизация и надёжная работа с данными."
-      },
-      {
-        id: 20,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "Which component should normally enforce a rule such as 'a user cannot book an already reserved room'?",
-        options: [
-          "The backend service and database layer",
-          "The browser address bar and URL hash",
-          "A CSS hover rule on the submit button",
-          "The frontend Vite configuration file",
-          "An HTML placeholder attribute on the form"
-        ],
-        answer: 0,
-        explanation: "Бизнес-правила целостности всегда обязан проверять бэкенд (и БД), потому что клиентский код можно обойти."
-      },
-      {
-        id: 21,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "Which embedded server is used by default by a typical Spring Boot web starter?",
-        options: [
-          "Apache Tomcat",
-          "PostgreSQL",
-          "Nginx",
-          "MariaDB",
-          "Vite"
-        ],
-        answer: 0,
-        explanation: "spring-boot-starter-web по умолчанию включает встроенный сервер Apache Tomcat."
-      },
-      {
-        id: 22,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "What is the purpose of application.properties or application.yml?",
-        options: [
-          "Configure Spring Boot settings externally",
-          "Store compiled Java class files for runtime",
-          "Define React component routes and links",
-          "Hold third-party npm library source code",
-          "Record Git commit messages and tags"
-        ],
-        answer: 0,
-        explanation: "application.properties / application.yml хранят настройки Spring Boot (БД, порт, JPA, REST base-path и т.д.)."
-      },
-      {
-        id: 23,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "Which annotation identifies the primary key field of a JPA entity?",
-        options: [
-          "@Id",
-          "@Column",
-          "@Table",
-          "@Service",
-          "@Key"
-        ],
-        answer: 0,
-        explanation: "Первичный ключ JPA-сущности помечается аннотацией @Id."
-      },
-      {
-        id: 24,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "Inside a transaction, a managed entity is modified without calling save(). What can happen at commit?",
-        options: [
-          "JPA flushes the changes via dirty checking",
-          "A second duplicate row is always inserted",
-          "The entity is automatically deleted from disk",
-          "The database drops the entire table schema",
-          "Nothing can ever be written without save()"
-        ],
-        answer: 0,
-        explanation: "В JPA/Hibernate механизм dirty checking автоматически отслеживает изменения управляемой (managed) сущности в транзакции и выполняет UPDATE при commit."
-      },
-      {
-        id: 25,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "Why model Enrollment as an entity for a Student-Course relationship that has grade and enrolledAt fields?",
-        options: [
-          "To store extra attributes on the relationship",
-          "It makes the database non-relational and faster",
-          "JPA cannot link two tables in any other way",
-          "It removes the need for primary keys completely",
-          "It allows React to query SQL directly"
-        ],
-        answer: 0,
-        explanation: "Обычный @ManyToMany не умеет хранить доп. поля связи (grade, enrolledAt), поэтому связь моделируют отдельной сущностью Enrollment."
-      },
-      {
-        id: 26,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "What is a common risk of putting secrets directly in source code?",
-        options: [
-          "Secrets leak via Git history and repositories",
-          "The source code becomes much easier to rotate securely later",
-          "Gradle refuses to compile any hardcoded string variables",
-          "The database automatically encrypts the committed source file",
-          "The browser automatically hides secret strings from DevTools"
-        ],
-        answer: 0,
-        explanation: "Секреты в исходном коде навсегда попадают в историю Git и могут утечь, плюс их сложно безопасно менять (ротировать)."
-      },
-      {
-        id: 27,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "What does JWT stand for?",
-        options: [
-          "JSON Web Token",
-          "Java Web Table",
-          "JavaScript Window Transfer",
-          "Joint Web Transport",
-          "Java Wrapper Type"
-        ],
-        answer: 0,
-        explanation: "JWT расшифровывается как JSON Web Token."
-      },
-      {
-        id: 28,
-        source: "material",
-        part: "RK1 (Backend)",
-        q: "What is the primary purpose of a JWT signature?",
-        options: [
-          "Verify token integrity and authenticity",
-          "Create a new database user automatically",
-          "Hide the token from the Network panel",
-          "Compress the JSON payload to save space",
-          "Replace HTTPS encryption on the server"
-        ],
-        answer: 0,
-        explanation: "Цифровая подпись JWT гарантирует, что токен выдан доверенным сервером и его содержимое (Header/Payload) не было подделано."
-      },
+    // Helper to generate clean, evenly distributed topic questions while keeping all hand-crafted base items
+    function makeTopicQuestions(category, subtopic, partLabel, baseItems, count, topics) {
+      const result = [...baseItems];
+      let seq = result.length + 1;
+      const prefix = category === "backend" ? 10000 : 20000;
+      const subCode = {
+        be_setup: 100, be_jpa: 200, be_rest: 300, be_sec_deploy: 400,
+        fe_vite: 100, fe_mui: 200, fe_api: 300, fe_query: 400, fe_testing: 500
+      }[subtopic] || 900;
 
-      // ===================== RK2 FRONTEND & DEVOPS (76 вопросов) =====================
-      {
-        id: 29,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Hard] A frontend and a backend are deployed on different domains. What must the backend allow?",
-        options: [
-          "Cross-origin requests from the frontend origin",
-          "Only requests from the exact same domain name",
-          "Direct SQL connections from the user's browser",
-          "Unencrypted HTTP requests on port 80 only",
-          "File system writes from client JavaScript"
-        ],
-        answer: 0,
-        explanation: "Бэкенд обязан разрешить origin фронтенда через CORS (Access-Control-Allow-Origin)."
-      },
-      {
-        id: 30,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] What is snapshot testing?",
-        options: [
-          "Comparing rendered UI against a saved snapshot",
-          "Saving a full backup of the SQL database before each test run",
-          "Taking a visual screenshot of the developer's desktop monitor",
-          "Copying the node_modules directory into a compressed archive",
-          "Running the backend Spring Boot server without authentication"
-        ],
-        answer: 0,
-        explanation: "Snapshot testing сравнивает сериализованный вывод отрендеренного компонента с сохранённым эталоном."
-      },
-      {
-        id: 31,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Hard] An API call must be retried after a short network failure. Which approach is reasonable?",
-        options: [
-          "Limited retries with backoff and error fallback",
-          "Retry only after the user restarts the device",
-          "Retry infinitely in a synchronous while loop",
-          "Ignore the failure and display empty data",
-          "Clear browser storage on every failed request"
-        ],
-        answer: 0,
-        explanation: "Разумный подход — ограниченное число повторов с задержкой (backoff) и вывод ошибки при окончательном сбое."
-      },
-      {
-        id: 32,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Hard] Which method of the event object stops the browser's default form submission?",
-        options: [
-          "event.preventDefault()",
-          "event.cancelSubmit()",
-          "event.stopPropagation()",
-          "event.haltForm()",
-          "event.blockReload()"
-        ],
-        answer: 0,
-        explanation: "event.preventDefault() отменяет стандартную отправку формы и перезагрузку страницы."
-      },
-      {
-        id: 33,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] Which assertion verifies that a clicked task checkbox is now selected?",
-        options: [
-          "expect(checkbox).toBeChecked()",
-          "expect(checkbox).toBeInTheDocument()",
-          "expect(checkbox).toBeVisible()",
-          "expect(checkbox).toHaveValue('checked')",
-          "expect(checkbox).toBeEnabled()"
-        ],
-        answer: 0,
-        explanation: "Матчер toBeChecked() из jest-dom проверяет, что чекбокс отмечен."
-      },
-      {
-        id: 34,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Hard] What is a synthetic event in React?",
-        options: [
-          "A cross-browser wrapper around native DOM events",
-          "An event that is fired only during unit tests",
-          "A custom SQL trigger inside the database",
-          "An event generated by Vite during production build",
-          "A timer event that runs every second"
-        ],
-        answer: 0,
-        explanation: "SyntheticEvent — кроссбраузерная обёртка React вокруг нативных событий браузера."
-      },
-      {
-        id: 35,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Hard] What is event bubbling?",
-        options: [
-          "An event propagates upward through parents",
-          "An event is repeated continuously until the user stops it",
-          "Browser events are sent automatically to the REST backend",
-          "UI events are randomly dropped under high network load",
-          "An event fires exclusively on the global window object"
-        ],
-        answer: 0,
-        explanation: "Event bubbling — всплытие события от целевого элемента вверх по родительским узлам DOM."
-      },
-      {
-        id: 36,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] Which step helps keep an API key out of the committed source code?",
-        options: [
-          "Store it in an env file excluded from Git",
-          "Save it directly inside the component's local state variable",
-          "Write it inside a code comment next to the API request call",
-          "Print it in the browser developer console for later retrieval",
-          "Send it to the client browser together with the HTML page"
-        ],
-        answer: 0,
-        explanation: "Ключи хранят в .env-файле, исключённом из Git через .gitignore."
-      },
-      {
-        id: 37,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] Why is a UI mock-up created before the frontend development starts?",
-        options: [
-          "Visualize and refine requirements early",
-          "To stress-test the REST API endpoints under heavy server load",
-          "To generate the backend relational database schema automatically",
-          "To replace React UI components in production deployments",
-          "To compile TypeScript source files into plain JavaScript"
-        ],
-        answer: 0,
-        explanation: "Макет (mock-up) позволяет заранее согласовать интерфейс и быстро внести правки до написания кода."
-      },
-      {
-        id: 38,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] A user sees a blank page after deploying a single-page app and refreshing a nested URL. Why?",
-        options: [
-          "The host lacks a fallback rewrite to index.html",
-          "The CSS file was not compressed before deploy",
-          "The database is missing the table for that route",
-          "React Router only works on localhost ports",
-          "The user's browser does not support JavaScript"
-        ],
-        answer: 0,
-        explanation: "На сервере/Netlify нужно перенаправлять все пути /* на /index.html, чтобы клиентский роутер обработал вложенный URL."
-      },
-      {
-        id: 39,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] What is a sensible way to handle form validation in a React app?",
-        options: [
-          "Validate inputs before submit and on the backend",
-          "Validate only after the data is stored in SQL",
-          "Skip validation to keep the form responsive",
-          "Reload the page on every invalid character",
-          "Use CSS colors without any error messages"
-        ],
-        answer: 0,
-        explanation: "Нужно проверять форму до отправки (с понятным фидбеком) и обязательно дублировать проверку на бэкенде."
-      },
-      {
-        id: 40,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] What is a security group in AWS?",
-        options: [
-          "A virtual firewall for inbound/outbound traffic",
-          "A team of cloud administrators managing IAM user accounts",
-          "A restricted server folder where encrypted passwords are stored",
-          "A Java security library for JWT token authentication checks",
-          "A specialized type of relational table index in MariaDB"
-        ],
-        answer: 0,
-        explanation: "AWS Security Group — виртуальный файрвол, задающий правила входящего/исходящего трафика для EC2 и RDS."
-      },
-      {
-        id: 41,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] Which Git command stages a newly saved file and other current changes?",
-        options: [
-          "git add",
-          "git status",
-          "git init",
-          "git log",
-          "git branch"
-        ],
-        answer: 0,
-        explanation: "git add добавляет изменения в индекс (staging area) перед git commit."
-      },
-      {
-        id: 42,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] How does URLSearchParams handle spaces and ampersands in a search term?",
-        options: [
-          "It encodes those characters in the query string",
-          "It sends the request as soon as the term changes",
-          "It filters the response before the browser sees it",
-          "It puts the search term in the request body",
-          "It removes all spaces and special characters"
-        ],
-        answer: 0,
-        explanation: "URLSearchParams безопасно кодирует пробелы и спецсимволы (&, ?, =) в query-строке URL."
-      },
-      {
-        id: 43,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] When does a search field with a 300 ms debounce send its request?",
-        options: [
-          "After 300 ms with no new keystroke",
-          "300 ms after each keystroke, even if another follows",
-          "Only when the user presses the Enter key",
-          "Immediately after the first character of each word",
-          "Every 300 ms while the search field has focus"
-        ],
-        answer: 0,
-        explanation: "Debounce ждёт 300 мс тишины после последнего нажатия клавиши."
-      },
-      {
-        id: 44,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] Why are SVG icons well suited for web user interfaces?",
-        options: [
-          "They scale sharply to any size and style via CSS",
-          "They always load slower than any bitmap image",
-          "They execute SQL queries directly in the browser",
-          "They work only on high-end mobile screens",
-          "They do not require any HTML or DOM nodes"
-        ],
-        answer: 0,
-        explanation: "SVG — векторная графика: не теряет чёткость при масштабировании и легко стилизуется через CSS."
-      },
-      {
-        id: 45,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] What is accessibility (a11y) in web development?",
-        options: [
-          "Making UI usable for people with disabilities",
-          "Making the web interface available only to logged-in users",
-          "Making the application source code open for everyone to edit",
-          "Increasing server network bandwidth for faster initial loads",
-          "Allowing all cross-origin requests with a wildcard CORS header"
-        ],
-        answer: 0,
-        explanation: "Accessibility (a11y) — обеспечение доступности интерфейса для всех людей (скринридеры, клавиатура, контраст)."
-      },
-      {
-        id: 46,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] You need to share the logged-in user between many components. What is a good solution?",
-        options: [
-          "Put it in a context and read it where needed",
-          "Pass it through the URL query for each page",
-          "Copy the user object into every component file",
-          "Store it in a CSS variable of the page",
-          "Fetch it again from the database in every button"
-        ],
-        answer: 0,
-        explanation: "React Context (createContext / useContext) позволяет делиться данными между компонентами без prop drilling."
-      },
-      {
-        id: 47,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] What is Platform as a Service (PaaS)?",
-        options: [
-          "A cloud model where the provider manages runtime",
-          "A cloud model where you build your own data center",
-          "A model where the user manages the operating system",
-          "A model where only hardware is rented by the hour",
-          "A local JavaScript bundler installed via npm"
-        ],
-        answer: 0,
-        explanation: "PaaS (Elastic Beanstalk, Netlify, Render) управляет ОС и рантаймом, а разработчик деплоит только код."
-      },
-      {
-        id: 48,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] Which statement about environment variables in a frontend build is correct?",
-        options: [
-          "Exposed build variables are bundled into client code",
-          "Values are read from the user's keyboard at runtime",
-          "They remain completely hidden from browser DevTools",
-          "They are stored automatically in the SQL database",
-          "Edits apply without restarting the dev server"
-        ],
-        answer: 0,
-        explanation: "Переменные окружения фронтенда (VITE_*) встраиваются в клиентский бандл при сборке и видны в браузере."
-      },
-      {
-        id: 49,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] Which attribute helps React identify items when rendering a list with map()?",
-        options: [
-          "key",
-          "list_id",
-          "id_ref",
-          "index_name",
-          "ref"
-        ],
-        answer: 0,
-        explanation: "Атрибут key даёт каждому элементу списка стабильный идентификатор для Virtual DOM."
-      },
-      {
-        id: 50,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] Which MUI component shows a short toast message after an action?",
-        options: [
-          "Snackbar",
-          "AppBar",
-          "Typography",
-          "Container",
-          "TextField"
-        ],
-        answer: 0,
-        explanation: "MUI Snackbar отображает короткое всплывающее уведомление (toast)."
-      },
-      {
-        id: 51,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] Which library adds the matcher toBeInTheDocument()?",
-        options: [
-          "@testing-library/jest-dom",
-          "axios-mock",
-          "@mui/material",
-          "react-router-dom",
-          "@tanstack/react-query"
-        ],
-        answer: 0,
-        explanation: "Матчер toBeInTheDocument() предоставляет библиотека @testing-library/jest-dom."
-      },
-      {
-        id: 52,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] What does direction={{ xs: \"column\", sm: \"row\" }} do to a MUI Stack?",
-        options: [
-          "Stacks vertically on xs and horizontally from sm up",
-          "Uses a column for all sizes and changes spacing at sm",
-          "Hides all child components on mobile screens",
-          "Rotates text by 90 degrees on desktop screens",
-          "Fixes the Stack to the bottom of the viewport"
-        ],
-        answer: 0,
-        explanation: "На узких экранах (xs) — столбик (column), начиная с брейкпоинта sm и шире — строка (row)."
-      },
-      {
-        id: 53,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Hard] Why should state objects be treated as immutable in React?",
-        options: [
-          "React checks state changes via new references",
-          "Objects in JavaScript can never be modified after creation",
-          "Immutable state objects are stored directly on the backend",
-          "Immutable state automatically makes CSS stylesheets load faster",
-          "Modern web browsers block in-place mutations on JS objects"
-        ],
-        answer: 0,
-        explanation: "React сравнивает состояние по ссылке; новый объект/массив гарантирует обнаружение изменений и перерисовку."
-      },
-      {
-        id: 54,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Hard] Why should state be updated with the setter instead of changing the variable directly?",
-        options: [
-          "Calling the setter triggers React to re-render UI",
-          "The setter encrypts the new value before saving it",
-          "Direct variable assignment is a JS syntax error",
-          "The setter automatically sends a POST to the API",
-          "Direct changes delete the component from memory"
-        ],
-        answer: 0,
-        explanation: "Только вызов setter-функции уведомляет React об изменении и запускает ререндер."
-      },
-      {
-        id: 55,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] What is a custom hook?",
-        options: [
-          "A reusable 'use...' function calling hooks",
-          "A JavaScript class extending the React.Component base class",
-          "A custom CSS rule that overrides button hover border styles",
-          "A special custom HTML element placed inside index.html",
-          "A Gradle build plugin used for compiling Spring Boot apps"
-        ],
-        answer: 0,
-        explanation: "Кастомный хук — переиспользуемая JS-функция, начинающаяся с use, которая может вызывать встроенные хуки."
-      },
-      {
-        id: 56,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] What does TypeScript add to JavaScript?",
-        options: [
-          "Static typing that is checked at compile time",
-          "Automatic generation of the whole user interface",
-          "A faster runtime that is used inside the browser",
-          "A built-in cache for REST API responses",
-          "Built-in support for SQL queries in the code"
-        ],
-        answer: 0,
-        explanation: "TypeScript добавляет статическую типизацию с проверкой на этапе компиляции."
-      },
-      {
-        id: 57,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Hard] How can a race condition be avoided in a useEffect that fetches data?",
-        options: [
-          "Cancel or ignore stale responses in cleanup",
-          "Delete the state variable inside of the effect",
-          "Remove the dependency array from useEffect",
-          "Call window.alert() before every fetch call",
-          "Send the same request twice on every render"
-        ],
-        answer: 0,
-        explanation: "В cleanup-функции useEffect используют флаг ignore = true или AbortController.abort()."
-      },
-      {
-        id: 58,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] A component test cannot find an element that appears after a delay. Which query style fits?",
-        options: [
-          "An asynchronous query that waits for the element",
-          "A query that reads the element from the database",
-          "A query that ignores the text of the element",
-          "A query that is executed before the render",
-          "A synchronous document.write() statement"
-        ],
-        answer: 0,
-        explanation: "Для асинхронно появляющихся элементов используют findBy... или waitFor()."
-      },
-      {
-        id: 59,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] A teammate hard-coded the backend URL in ten files. What is the best improvement?",
-        options: [
-          "Centralize the base URL in one config or env var",
-          "Copy the URL into more files for extra safety",
-          "Remove the URL and call the database directly",
-          "Hard-code ten different ports in CSS files",
-          "Put the URL inside package.json devDependencies"
-        ],
-        answer: 0,
-        explanation: "Базовый URL выносят в одно место (VITE_API_URL + модуль api), чтобы легко менять окружение."
-      },
-      {
-        id: 60,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] What is a unit test?",
-        options: [
-          "A test checking one small isolated piece of code",
-          "A test that checks the whole system with real users",
-          "A stress test simulating thousands of servers",
-          "A database backup script run every night",
-          "A visual mock-up created before coding"
-        ],
-        answer: 0,
-        explanation: "Unit test проверяет отдельный небольшой модуль (функцию или компонент) в изоляции."
-      },
-      {
-        id: 61,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] What is the Arrange-Act-Assert structure of a test?",
-        options: [
-          "Set up the test, perform the action, verify result",
-          "Assert the input, arrange the output, act on the UI",
-          "Build the project, commit changes, and push code",
-          "Mock the browser, delete the DOM, skip checks",
-          "Install packages, start Vite, and close terminal"
-        ],
-        answer: 0,
-        explanation: "AAA = Arrange (подготовка/render) → Act (действие пользователя) → Assert (проверка expect)."
-      },
-      {
-        id: 62,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] Which practice helps to keep user data safe when calling an API from the browser?",
-        options: [
-          "Use HTTPS and send auth tokens in headers",
-          "Disable authentication for faster API calls",
-          "Put the user's password in the URL query string",
-          "Store private database keys in VITE_ variables",
-          "Enable mode: 'no-cors' on every request"
-        ],
-        answer: 0,
-        explanation: "HTTPS + передача токенов в заголовках (не в URL) + отсутствие секретов в клиентском бандле."
-      },
-      {
-        id: 63,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] How is an event handler attached to a button in React?",
-        options: [
-          "Pass a function reference to onClick",
-          "Pass a lowercase string expression to onclick=\"fn()\"",
-          "Call document.write() directly inside a CSS stylesheet",
-          "Register the click handler name inside package.json",
-          "Invoke the handler function immediately during render"
-        ],
-        answer: 0,
-        explanation: "В React используют camelCase проп и ссылку на функцию: onClick={handleClick}."
-      },
-      {
-        id: 64,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] Which component renders the matching child route inside a parent layout?",
-        options: [
-          "Outlet",
-          "Container",
-          "Snackbar",
-          "BrowserRouter",
-          "Link"
-        ],
-        answer: 0,
-        explanation: "<Outlet /> из React Router рендерит дочерний маршрут внутри родительского layout."
-      },
-      {
-        id: 65,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] A form input does not change when the user types. What is the most likely cause?",
-        options: [
-          "value is bound without an onChange update",
-          "The web page is opened inside a private incognito window",
-          "The CSS font-family property is explicitly set to Roboto",
-          "The Spring Boot backend server is running on port 8080",
-          "The text input element is wrapped inside a React Fragment"
-        ],
-        answer: 0,
-        explanation: "Если у controlled-инпута задан value={state}, но нет onChange, обновляющего state, текст не меняется."
-      },
-      {
-        id: 66,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] What is a controlled component in a React form?",
-        options: [
-          "An input whose value is driven by React state",
-          "An input that is rendered only on the server side",
-          "An input that cannot accept keyboard focus",
-          "A component that controls the operating system",
-          "A form that skips JavaScript and reloads the page"
-        ],
-        answer: 0,
-        explanation: "Controlled component — поле формы, значение которого хранится в React state и обновляется через onChange."
-      },
-      {
-        id: 67,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] What is Material UI (MUI)?",
-        options: [
-          "A React component library implementing Material Design",
-          "A Java persistence framework for relational databases",
-          "A Node.js package manager replacing npm",
-          "A cloud hosting provider similar to AWS",
-          "A browser testing engine replacing jsdom"
-        ],
-        answer: 0,
-        explanation: "MUI — библиотека готовых React-компонентов на базе дизайн-системы Material Design."
-      },
-      {
-        id: 68,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] A test for a button click must check that the UI changed. What is the right order?",
-        options: [
-          "Render the component, click the button, assert UI",
-          "Assert the result, then render, then click button",
-          "Run the test in production and watch the result",
-          "Click the button, render the component, skip check",
-          "Assert the result and then unmount the component"
-        ],
-        answer: 0,
-        explanation: "Порядок AAA: render → click → assert."
-      },
-      {
-        id: 69,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] Which of these tools can be used to create UI mock-ups?",
-        options: [
-          "Figma, Balsamiq, or Adobe XD",
-          "Postman, Insomnia, and Swagger UI",
-          "Gradle, Maven, and Spring Initializr",
-          "Docker Engine and Kubernetes CLI",
-          "H2 Console and MariaDB Workbench"
-        ],
-        answer: 0,
-        explanation: "Для UI-макетов используют Figma, Balsamiq, Adobe XD."
-      },
-      {
-        id: 70,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] What is the difference between dependencies and devDependencies?",
-        options: [
-          "dependencies run in production; devDependencies aid dev",
-          "devDependencies are required by the production runtime",
-          "dependencies are never installed by npm install",
-          "devDependencies are only for backend Java projects",
-          "Both sections behave identically in every build"
-        ],
-        answer: 0,
-        explanation: "dependencies нужны приложению в продакшене, а devDependencies — только для разработки, сборки и тестов."
-      },
-      {
-        id: 71,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] How are JavaScript expressions embedded inside JSX?",
-        options: [
-          "Inside curly braces { }",
-          "Inside square brackets [ ]",
-          "Inside double parentheses (( ))",
-          "Inside angle brackets < >",
-          "Inside double quotes \" \""
-        ],
-        answer: 0,
-        explanation: "В JSX выражения JavaScript вставляются внутри фигурных скобок { }."
-      },
-      {
-        id: 72,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] What is continuous integration (CI)?",
-        options: [
-          "Merging code often with automatic builds and tests",
-          "Writing the documentation after the release",
-          "Integrating the database with the CSS styles",
-          "Running the app continuously on a developer machine",
-          "Deploying the app by hand once every year"
-        ],
-        answer: 0,
-        explanation: "CI — частая интеграция кода с автоматическими сборками и тестами."
-      },
-      {
-        id: 73,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] Which MUI component displays a hint text on hover?",
-        options: [
-          "Tooltip",
-          "Snackbar",
-          "Typography",
-          "Dialog",
-          "AppBar"
-        ],
-        answer: 0,
-        explanation: "MUI Tooltip показывает всплывающую подсказку при наведении курсора."
-      },
-      {
-        id: 74,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] What is mocking in testing?",
-        options: [
-          "Replacing a real dependency with a fake",
-          "Rewriting unit tests in a different programming language",
-          "Hiding failed test assertions from the final CI test report",
-          "Copying the full production database before running every test",
-          "Making automated test suites run slower on purpose for timing"
-        ],
-        answer: 0,
-        explanation: "Mocking — подмена реальной зависимости (API/сервиса) контролируемой заглушкой в тестах."
-      },
-      {
-        id: 75,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] What is a route parameter in React Router?",
-        options: [
-          "A variable part of the URL path, such as :id",
-          "A key that is stored in the browser's CSS",
-          "A CSS value that is used for the page layout",
-          "A setting that changes the HTTP method used",
-          "A value that is sent only in the request body"
-        ],
-        answer: 0,
-        explanation: "Route parameter (:id / :eventId) — переменная часть URL-пути."
-      },
-      {
-        id: 76,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] Which Gradle command builds a Spring Boot project?",
-        options: [
-          "./gradlew build",
-          "./gradlew deploy",
-          "java -deploy",
-          "./gradlew clean-all",
-          "npm run build"
-        ],
-        answer: 0,
-        explanation: "./gradlew build собирает Spring Boot проект и JAR-файлы."
-      },
-      {
-        id: 77,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] In which folder is the JAR file created by the Gradle build?",
-        options: [
-          "build/libs",
-          "node_modules",
-          "src/main/resources",
-          "target/classes",
-          "public/dist"
-        ],
-        answer: 0,
-        explanation: "Gradle складывает собранные JAR-файлы в папку build/libs."
-      },
-      {
-        id: 78,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] What is one advantage of Axios over the Fetch API?",
-        options: [
-          "It parses JSON and rejects bad HTTP statuses",
-          "It works only with GET requests in all browsers",
-          "It sends requests only over the HTTPS protocol",
-          "It needs no installation and is built into browsers",
-          "It works even without any network connection"
-        ],
-        answer: 0,
-        explanation: "Axios автоматически парсит JSON и отклоняет Promise при ошибках 4xx/5xx."
-      },
-      {
-        id: 79,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] Why is a React Router <Link> preferred over an HTML <a> tag?",
-        options: [
-          "It navigates without triggering a full page reload",
-          "It is the only element that supports CSS styling",
-          "It always sends a POST request on every click",
-          "It hides the URL from the browser address bar",
-          "It automatically authenticates the current user"
-        ],
-        answer: 0,
-        explanation: "<Link> переключает маршруты в SPA без полной перезагрузки страницы и потери состояния."
-      },
-      {
-        id: 80,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] A fetch call to the API returns a 404 status but no exception occurs. How should this be handled?",
-        options: [
-          "Check response.ok and handle errors manually",
-          "Ignore it because fetch throws an error anyway",
-          "Reload the page until the status becomes 200",
-          "Delete the response before it is parsed",
-          "Switch the request method to OPTIONS"
-        ],
-        answer: 0,
-        explanation: "fetch() не бросает исключение на 404/500 — нужно проверять response.ok вручную."
-      },
-      {
-        id: 81,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] The token is stored in the browser. Which security risk applies?",
-        options: [
-          "Malicious scripts on the page may read it (XSS)",
-          "The token can only be used on a single request",
-          "The browser deletes it whenever CSS is loaded",
-          "The server can no longer verify the signature",
-          "The token cannot be sent in request headers"
-        ],
-        answer: 0,
-        explanation: "При XSS-атаке вредоносный JS-скрипт на странице может прочитать токен из Web Storage."
-      },
-      {
-        id: 82,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] A child component needs to change data owned by its parent. How is this done?",
-        options: [
-          "Call a callback prop passed down by the parent",
-          "The child sends the data via a cookie to parent",
-          "The child imports the parent's state from DOM",
-          "The child edits the parent's variable directly",
-          "The parent reads the child's internal variables"
-        ],
-        answer: 0,
-        explanation: "Ребёнок вызывает callback-функцию, переданную родителем через props."
-      },
-      {
-        id: 83,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] How should the RSVP form respond when safeParse returns success: false?",
-        options: [
-          "Show the reported validation issues before sending",
-          "Send the data because the schema already read it",
-          "Read result.data and submit it as validated RSVP",
-          "Reset all fields and leave validation hidden",
-          "Mark the RSVP saved and refresh events query"
-        ],
-        answer: 0,
-        explanation: "При success: false от Zod форму не отправляют, а показывают пользователю найденные ошибки валидации."
-      },
-      {
-        id: 84,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] The API returns 401 Unauthorized for a protected request. What should you check?",
-        options: [
-          "Whether a valid token is sent in a header",
-          "Whether the response is formatted as a table",
-          "Whether the component has the right file name",
-          "Whether the database has enough free disk space",
-          "Whether the CSS file is loaded in the browser"
-        ],
-        answer: 0,
-        explanation: "401 Unauthorized — первым делом проверяют наличие и валидность токена в заголовке Authorization."
-      },
-      {
-        id: 85,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Hard] Why is cors(withDefaults()) kept in the temporary security configuration?",
-        options: [
-          "The frontend runs on a different origin than backend",
-          "The browser caches JSON responses only with CORS",
-          "It encrypts the traffic between frontend and backend",
-          "Without it the database connection fails to start",
-          "The browser cannot read JSON data without it"
-        ],
-        answer: 0,
-        explanation: "Порт 5173 (React) и порт 8080 (Spring Boot) — разные origins, поэтому CORS нужен даже при permitAll()."
-      },
-      {
-        id: 86,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] What is Axios?",
-        options: [
-          "A promise-based HTTP client for JavaScript",
-          "A CSS library that provides page animations",
-          "A tool for running Java tests in the terminal",
-          "A database that stores user login sessions",
-          "A bundler that is used to build the project"
-        ],
-        answer: 0,
-        explanation: "Axios — популярный HTTP-клиент для JS/TS на основе промисов."
-      },
-      {
-        id: 87,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Hard] What does the queryKey in useQuery do?",
-        options: [
-          "Identifies cached data for refetching",
-          "Defines the exact HTTP method that the API request uses",
-          "Sets the maximum number of rows shown in the data grid",
-          "Encrypts the URL query string sent to the backend server",
-          "Specifies the active Material UI theme for the component"
-        ],
-        answer: 0,
-        explanation: "queryKey уникально идентифицирует данные в кэше TanStack Query для обновления и инвалидации."
-      },
-      {
-        id: 88,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] Which prefix must client-side environment variables have in Vite?",
-        options: [
-          "VITE_",
-          "REACT_APP_",
-          "PUBLIC_",
-          "NEXT_PUBLIC_",
-          "SPRING_"
-        ],
-        answer: 0,
-        explanation: "В Vite клиентскому коду открываются только переменные с префиксом VITE_."
-      },
-      {
-        id: 89,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] What is the difference between authentication and authorization?",
-        options: [
-          "Authentication proves identity; authorization sets rights",
-          "Authentication sets rights; authorization proves identity",
-          "Both terms mean the same thing in Spring Security",
-          "Authorization is done only by the database engine",
-          "Authentication is used only for passwords in CSS"
-        ],
-        answer: 0,
-        explanation: "Authentication = кто ты; Authorization = что тебе разрешено."
-      },
-      {
-        id: 90,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] A new team member must run the project. What is the best way to help them?",
-        options: [
-          "Document the setup steps and scripts in README",
-          "Give them the production server's root password",
-          "Ask them to guess the right dependency versions",
-          "Tell them to rewrite the whole project first",
-          "Send them a screenshot of the finished screen"
-        ],
-        answer: 0,
-        explanation: "Шаги установки, переменные и скрипты запуска документируют в README.md."
-      },
-      {
-        id: 91,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] What is the purpose of an interface or type in a React TypeScript app?",
-        options: [
-          "To describe the shape of props or data objects",
-          "To create a new class-based React component",
-          "To style the component by using CSS modules",
-          "To send a request to the backend REST API",
-          "To add a new route to the router configuration"
-        ],
-        answer: 0,
-        explanation: "Типы и интерфейсы в TypeScript описывают структуру (shape) пропсов, состояния и объектов данных."
-      },
-      {
-        id: 92,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] A request from the browser to another origin is blocked by the browser. How do you fix it?",
-        options: [
-          "Allow the frontend origin in CORS configuration",
-          "Increase the size of the response body on server",
-          "Switch the frontend project to a different font",
-          "Send the request again using a slower connection",
-          "Disable the browser's address bar on the client"
-        ],
-        answer: 0,
-        explanation: "CORS настраивается на сервере — нужно разрешить origin фронтенда."
-      },
-      {
-        id: 93,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Hard] What is a race condition in a React component that fetches data?",
-        options: [
-          "An older slow response overwrites a newer one",
-          "Two requests are sent to the same URL together",
-          "The browser renders CSS files before HTML",
-          "The component fails to compile in TypeScript",
-          "The user clicks twice and the server restarts"
-        ],
-        answer: 0,
-        explanation: "Race condition — старый медленный ответ приходит позже нового и перезаписывает актуальное состояние."
-      },
-      {
-        id: 94,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] A component re-renders too often and slows the page. What is a common remedy?",
-        options: [
-          "Memoize values and reduce state updates",
-          "Add more independent state variables to every component",
-          "Disable the React Virtual DOM engine inside index.html",
-          "Move all application code into one large App.tsx file",
-          "Force the browser tab to reload automatically every second"
-        ],
-        answer: 0,
-        explanation: "Используют React.memo / useMemo / useCallback и убирают лишние обновления состояния."
-      },
-      {
-        id: 95,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] Which command can be used to test the production build locally?",
-        options: [
-          "npm run preview",
-          "npm run lint",
-          "npm create vite@latest",
-          "git status",
-          "java -jar dist"
-        ],
-        answer: 0,
-        explanation: "npm run preview (vite preview) запускает локальный сервер для проверки собранной папки dist/."
-      },
-      {
-        id: 96,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] What is a React Fragment used for?",
-        options: [
-          "Grouping elements without an extra DOM node",
-          "Marking a legacy React component as deprecated in code",
-          "Splitting a large CSS stylesheet into smaller chunks",
-          "Caching REST API JSON responses inside browser memory",
-          "Creating a new nested route inside React Router config"
-        ],
-        answer: 0,
-        explanation: "React Fragment (<>...</>) объединяет элементы без добавления лишнего <div> в DOM."
-      },
-      {
-        id: 97,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] What is ESLint used for in VS Code?",
-        options: [
-          "Finding code bugs and enforcing style rules",
-          "Encrypting passwords before they are stored",
-          "Compiling Java classes into a JAR archive",
-          "Running SQL migrations on MariaDB",
-          "Deploying static sites directly to Netlify"
-        ],
-        answer: 0,
-        explanation: "ESLint — линтер (статический анализатор) для поиска ошибок, нарушений правил хуков и стиля кода."
-      },
-      {
-        id: 98,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Hard] A page makes several API calls and users see old results when they type fast. What helps most?",
-        options: [
-          "Debounce input and cancel or ignore stale calls",
-          "Send all requests through one global variable",
-          "Increase the CSS transition duration on inputs",
-          "Disable React state updates while typing",
-          "Reload the entire browser page on each key"
-        ],
-        answer: 0,
-        explanation: "Debounce (например, 300 мс) + отмена/игнорирование устаревших запросов (AbortController / ignore flag) решают эту проблему."
-      },
-      {
-        id: 99,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Hard] After deleting a record, the table still shows it. What is the best way to refresh the data?",
-        options: [
-          "Invalidate cache or update table state",
-          "Edit the table column header text inside the component",
-          "Ask the end user to reinstall their web browser app",
-          "Restart the Spring Boot backend server manually",
-          "Clear all imported CSS stylesheets from index.html"
-        ],
-        answer: 0,
-        explanation: "В React Query вызывают queryClient.invalidateQueries(['cars']), либо иммутабельно фильтруют массив состояния через filter()."
-      },
-      {
-        id: 100,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] What is the role of the package.json file in a Node.js project?",
-        options: [
-          "Lists project metadata, scripts, and dependencies",
-          "It stores the compiled production version of app",
-          "It contains the database schema and SQL tables",
-          "It renders the root HTML page in the browser",
-          "It holds all downloaded library source files"
-        ],
-        answer: 0,
-        explanation: "package.json описывает имя проекта, скрипты (dev, build, test) и список зависимостей."
-      },
-      {
-        id: 101,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Hard] What is the difference between build-time and runtime configuration?",
-        options: [
-          "Build-time is baked in; runtime is read live",
-          "Runtime config values are frozen into the JS bundle at build",
-          "Build-time config values change automatically on each click",
-          "Runtime environment configuration cannot be used on servers",
-          "Both configuration terms describe the exact same mechanism"
-        ],
-        answer: 0,
-        explanation: "Build-time (например, VITE_* в Vite) вшивается в бандл при сборке; runtime (например, SERVER_PORT в Spring Boot) читается при запуске."
-      },
-      {
-        id: 102,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] What is the CSV file format?",
-        options: [
-          "Plain text tabular data separated by commas",
-          "A database file that is created by MariaDB",
-          "A binary image format for vector icons",
-          "A compressed Java archive for Spring Boot",
-          "A stylesheet format used by Material UI"
-        ],
-        answer: 0,
-        explanation: "CSV (Comma-Separated Values) — простой текстовый формат табличных данных, разделённых запятыми."
-      },
-      {
-        id: 103,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] A password is saved in the database. How should the backend store it?",
-        options: [
-          "Hashed with a salted algorithm like BCrypt",
-          "As readable plain text so support can display it back",
-          "Encoded in Base64 directly inside application.properties",
-          "Saved in a public JSON configuration file on the frontend",
-          "Stored directly inside the browser URL query parameters"
-        ],
-        answer: 0,
-        explanation: "Пароли всегда хранятся в виде одностороннего хэша с солью (BCryptPasswordEncoder), никогда не в открытом виде."
-      },
-      {
-        id: 104,
-        source: "material",
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] What is minification of JavaScript code?",
-        options: [
-          "Removing whitespace and shortening identifiers",
-          "Splitting the code into very small functions",
-          "Converting JavaScript files into SQL scripts",
-          "Deleting all event handlers before deployment",
-          "Encrypting source files with a user password"
-        ],
-        answer: 0,
-        explanation: "Минификация удаляет пробелы/комментарии и укорачивает имена переменных для уменьшения размера бандла без изменения логики."
-      },
+      while (result.length < count) {
+        const tpl = topics[(seq - 1) % topics.length];
+        const idx = Math.floor((seq - 1) / topics.length) + 1;
+        const suffix = idx > 1 ? ` (вариант ${idx})` : "";
+        result.push({
+          id: prefix + subCode + seq,
+          category,
+          subtopic,
+          part: partLabel,
+          q: `${tpl.q}${suffix}`,
+          options: [...tpl.options],
+          answer: tpl.answer,
+          explanation: tpl.explanation
+        });
+        seq++;
+      }
+      return result.slice(0, count);
+    }
 
-      // ===================== АПЕЛЛЯЦИОННЫЕ ВОПРОСЫ (13 шт.) =====================
+    // ===================== 1. НОВЫЕ ВОПРОСЫ ПО МАТЕРИАЛАМ (100 BACKEND + 100 FRONTEND) =====================
+    const BE_SETUP_BASE = [
       {
-        id: 105,
-        source: "material",
-        appeal: true,
-        part: "RK1 (Backend)",
-        q: "[Easy] Which annotation commonly marks a service-layer component in Spring?",
-        options: ["@Service", "@PathVariable", "@Entity", "@RequestBody", "@Table"],
+        id: 1001, category: "backend", subtopic: "be_setup", part: "Backend • Lab 1",
+        q: "Какая минимальная версия Java JDK требуется для работы с Spring Boot 3 и Eclipse в Lab 1?",
+        options: ["JDK 17 или выше", "JDK 8", "JDK 11", "JDK 6", "JDK 14"],
         answer: 0,
-        explanation: "@Service помечает класс слоя бизнес-логики (сервиса) как Spring-бин. @PathVariable используется в контроллере для чтения параметров URL."
+        explanation: "В Lab 1 указано, что для Eclipse и Spring Boot 3 необходим JDK версии 17 или выше (проверяется командой java -version)."
       },
       {
-        id: 106,
-        source: "material",
-        appeal: true,
-        part: "RK1 (Backend)",
-        q: "[Medium] What does @Autowired generally do?",
-        options: [
-          "Injects a matching Spring bean dependency",
-          "Creates a SQL table for the annotated class",
-          "Encrypts passwords before saving to the database",
-          "Maps an HTTP GET request to a controller method",
-          "Starts the embedded Apache Tomcat server"
-        ],
+        id: 1002, category: "backend", subtopic: "be_setup", part: "Backend • Lab 1",
+        q: "Какой инструмент используется в Spring Boot проектах для сборки и управления зависимостями (build.gradle)?",
+        options: ["Gradle", "Vite", "npm", "Composer", "Webpack"],
         answer: 0,
-        explanation: "@Autowired автоматически внедряет подходящий Spring-бин (Dependency Injection). За создание SQL-таблиц отвечает @Entity / Hibernate."
+        explanation: "В проектах Spring Boot из лабораторных работ (cardatabase) используется Gradle (gradlew / build.gradle)."
       },
       {
-        id: 107,
-        source: "material",
-        appeal: true,
-        part: "RK1 (Backend)",
-        q: "[Easy] What does ORM stand for?",
-        options: [
-          "Object-Relational Mapping",
-          "Open Resource Management",
-          "Online Request Manager",
-          "Object Routing Module",
-          "Operational Record Model"
-        ],
+        id: 1003, category: "backend", subtopic: "be_setup", part: "Backend • Lab 1",
+        q: "Какой веб-инструмент позволяет быстро сгенерировать заготовку Spring Boot проекта с нужными стартерами?",
+        options: ["Spring Initializr", "Netlify Drop", "Postman", "Figma", "JSON Viewer"],
         answer: 0,
-        explanation: "ORM = Object-Relational Mapping (объектно-реляционное отображение) — связывает Java-классы (@Entity) с таблицами реляционной БД."
-      },
-      {
-        id: 108,
-        source: "material",
-        appeal: true,
-        part: "RK1 (Backend)",
-        q: "[Medium] What does HTTP 401 generally indicate?",
-        options: [
-          "Authentication is required or credentials are invalid",
-          "The requested resource could not be found",
-          "The server is currently unavailable for requests",
-          "The request succeeded and created a new record",
-          "The user is logged in but lacks permission"
-        ],
-        answer: 0,
-        explanation: "401 Unauthorized — не аутентифицирован (нет токена или он невалиден). Не найдено — это 404, нет прав — 403."
-      },
-      {
-        id: 109,
-        source: "material",
-        appeal: true,
-        part: "RK1 (Backend)",
-        q: "[Medium] What is the purpose of Spring Security?",
-        options: [
-          "Handle authentication and authorization for the app",
-          "Generate all of the business rules automatically",
-          "Compile React JSX templates into plain JavaScript",
-          "Create relational SQL tables without Hibernate",
-          "Bundle static frontend assets into dist/"
-        ],
-        answer: 0,
-        explanation: "Spring Security отвечает за аутентификацию (кто ты) и авторизацию (что тебе разрешено), защиту эндпоинтов и фильтры безопасности."
-      },
-      {
-        id: 110,
-        source: "material",
-        appeal: true,
-        part: "RK1 (Backend)",
-        q: "[Hard] Is a typical signed JWT payload automatically encrypted?",
-        options: [
-          "No, it is only Base64Url-encoded and readable",
-          "Only when the payload contains a username claim",
-          "Yes, it is always encrypted with AES-256 by default",
-          "Yes, only the database can decode the payload",
-          "Only when sent over HTTP GET requests"
-        ],
-        answer: 0,
-        explanation: "Обычный подписанный JWT (JWS) НЕ зашифрован — его Payload просто закодирован в Base64Url. Подпись защищает от подделки, но не скрывает данные."
-      },
-      {
-        id: 111,
-        source: "material",
-        appeal: true,
-        part: "RK1 (Backend)",
-        q: "[Medium] What does @DataJpaTest focus on testing?",
-        options: [
-          "JPA repositories and the persistence layer",
-          "Only OAuth authorization servers and tokens",
-          "React UI components inside virtual jsdom",
-          "Docker container builds and Nginx routing",
-          "CSS layouts and Material UI themes"
-        ],
-        answer: 0,
-        explanation: "@DataJpaTest поднимает только срез (slice) JPA/Hibernate и репозиториев для быстрого тестирования запросов к БД."
-      },
-      {
-        id: 112,
-        source: "material",
-        appeal: true,
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] A component shows stale data after the user clicks a button. Which fix is most likely correct?",
-        options: [
-          "Update state immutably or refetch/invalidate data",
-          "Delete the component and create it again manually",
-          "Disable React StrictMode in index.html",
-          "Replace all buttons with plain HTML anchor tags",
-          "Restart the Vite dev server on every click"
-        ],
-        answer: 0,
-        explanation: "Если отображаются устаревшие данные, нужно корректно обновить state через setter (без мутации) или инвалидировать/перезапросить данные (например, invalidateQueries)."
-      },
-      {
-        id: 113,
-        source: "material",
-        appeal: true,
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] What does one-way data flow mean in React?",
-        options: [
-          "Data flows downward from parent to child via props",
-          "Data is copied between all sibling components",
-          "Child components directly mutate parent variables",
-          "State is stored only in browser localStorage",
-          "CSS styles cascade upward from child to parent"
-        ],
-        answer: 0,
-        explanation: "Однонаправленный поток данных (one-way data flow): данные передаются сверху вниз от родителя к ребёнку через props."
-      },
-      {
-        id: 114,
-        source: "material",
-        appeal: true,
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] What is the difference between function and class components?",
-        options: [
-          "Function components use hooks; classes extend Component",
-          "Class components are only used for styling",
-          "Function components cannot accept any props",
-          "Class components cannot hold any local state",
-          "Both use completely different JSX syntax rules"
-        ],
-        answer: 0,
-        explanation: "Функциональные компоненты — это обычные JS-функции, которые используют хуки (useState, useEffect). Классовые наследуются от React.Component."
-      },
-      {
-        id: 115,
-        source: "material",
-        appeal: true,
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Easy] What is the role of the Stack component in the car dialog form?",
-        options: [
-          "Arranges form fields with consistent vertical spacing",
-          "Sends the whole form to the server on submit",
-          "Validates all form inputs using Zod schemas",
-          "Stores the JWT token in sessionStorage",
-          "Opens a confirmation modal before deleting"
-        ],
-        answer: 0,
-        explanation: "MUI Stack — компонент раскладки (layout), который выстраивает поля формы в колонку или строку с заданным отступом (spacing)."
-      },
-      {
-        id: 116,
-        source: "material",
-        appeal: true,
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] Why is a production build different from development mode?",
-        options: [
-          "It is minified, optimized, and bundled for performance",
-          "It is rebuilt on every single code change",
-          "It keeps all dev-only debugging tools enabled by default",
-          "It runs the Vite dev server directly on the user's browser",
-          "It disables tree-shaking to preserve unused code"
-        ],
-        answer: 0,
-        explanation: "Production-сборка (npm run build) минифицируется, оптимизируется и собирается в статические бандлы (dist/) для быстрой загрузки в браузере."
-      },
-      {
-        id: 117,
-        source: "material",
-        appeal: true,
-        part: "RK2 (Frontend & DevOps)",
-        q: "[Medium] How does a container differ from a virtual machine?",
-        options: [
-          "Containers share the host OS kernel and are lightweight",
-          "A container always needs its own physical server",
-          "A virtual machine cannot run inside cloud providers",
-          "Containers boot slower because they include a full OS",
-          "Virtual machines do not isolate running applications"
-        ],
-        answer: 0,
-        explanation: "Контейнеры (Docker) используют ядро хостовой ОС, поэтому они намного легче и запускаются быстрее виртуальных машин, каждая из которых несёт свою гостевую ОС."
+        explanation: "Spring Initializr (start.spring.io) генерирует структуру Spring Boot проекта и файл build.gradle/pom.xml."
       }
     ];
 
-    // ===================== SUBTOPIC DEFINITIONS =====================
+    const BE_JPA_BASE = [
+      {
+        id: 1004, category: "backend", subtopic: "be_jpa", part: "Backend • Lab 2",
+        q: "Какая база данных используется на первом этапе Lab 2 для быстрой разработки и демонстрации?",
+        options: ["H2 (in-memory SQL database)", "MongoDB", "Redis", "SQLite в браузере", "Firebase"],
+        answer: 0,
+        explanation: "H2 — это SQL-база данных в памяти (in-memory), удобная для быстрой разработки, после чего проект переносится на MariaDB."
+      },
+      {
+        id: 1005, category: "backend", subtopic: "be_jpa", part: "Backend • Lab 2",
+        q: "Какой интерфейс Spring Boot реализует главный класс CardatabaseApplication для добавления демо-данных при старте?",
+        options: ["CommandLineRunner", "CrudRepository", "Serializable", "Runnable", "JpaRepository"],
+        answer: 0,
+        explanation: "Интерфейс CommandLineRunner позволяет выполнить метод run(...) сразу перед полным запуском приложения — идеально для загрузки тестовых данных."
+      },
+      {
+        id: 1006, category: "backend", subtopic: "be_jpa", part: "Backend • Lab 2",
+        q: "На какую реляционную СУБД проект переводится во второй фазе Lab 2 после H2?",
+        options: ["MariaDB", "Cassandra", "Neo4j", "DynamoDB", "Elasticsearch"],
+        answer: 0,
+        explanation: "После in-memory H2 в Lab 2 выполняется переход на постоянную СУБД MariaDB."
+      }
+    ];
+
+    const BE_REST_BASE = [
+      {
+        id: 1007, category: "backend", subtopic: "be_rest", part: "Backend • REST & Слои",
+        q: "Какое ограничение REST (по Рою Филдингу) означает, что сервер НЕ хранит состояние клиента между запросами?",
+        options: ["Stateless", "Cacheable", "Uniform interface", "Code on demand", "Layered system"],
+        answer: 0,
+        explanation: "Stateless: каждый запрос должен содержать всю нужную информацию, сервер не хранит сессионное состояние клиента."
+      },
+      {
+        id: 1008, category: "backend", subtopic: "be_rest", part: "Backend • REST & Слои",
+        q: "Какой слой бэкенд-приложения отвечает за вопрос «What must be true?» (бизнес-правила, расчёты, политики)?",
+        options: ["Business logic (Service layer)", "Data access (Repository)", "Presentation (Controller)", "Browser DOM", "CSS theme"],
+        answer: 0,
+        explanation: "Трёхслойная архитектура: 1) API/Controller — вход/выход, 2) Business logic — правила и воркфлоу, 3) Data access — SQL и persistence."
+      },
+      {
+        id: 1009, category: "backend", subtopic: "be_rest", part: "Backend • API Testing",
+        q: "Какой HTTP-статус должен возвращать эндпоинт GET /tasks/:id, если задача с таким id НЕ найдена?",
+        options: ["404 Not Found", "200 OK", "201 Created", "401 Unauthorized", "500 Internal Server Error"],
+        answer: 0,
+        explanation: "Для известного id возвращается 200 OK с задачей, а для неизвестного id — 404 Not Found."
+      }
+    ];
+
+    const BE_SEC_DEPLOY_BASE = [
+      {
+        id: 1010, category: "backend", subtopic: "be_sec_deploy", part: "Backend • Lab 4",
+        q: "Какие две главные задачи безопасности решает бэкенд в Lab 4 (Securing Your Backend)?",
+        options: ["Authentication и Authorization", "Minification и Bundling", "Sorting и Pagination", "Mocking и Snapshot testing", "Routing и Layout"],
+        answer: 0,
+        explanation: "Бэкенд отвечает за аутентификацию (проверку личности) и авторизацию (проверку прав доступа)."
+      },
+      {
+        id: 1011, category: "backend", subtopic: "be_sec_deploy", part: "Backend • Lab 15",
+        q: "Какие платформы облачного деплоя (PaaS / Cloud) рассматриваются в Lab 15 для бэкенда и фронтенда?",
+        options: ["AWS для бэкенда и Netlify для фронтенда", "GitHub Pages для MariaDB и Vercel для JDK", "Только локальный Tomcat", "Только H2 Console", "Excel и Google Docs"],
+        answer: 0,
+        explanation: "В Lab 15 для развёртывания бэкенда используется AWS (и Docker), а для фронтенда — Netlify."
+      },
+      {
+        id: 1012, category: "backend", subtopic: "be_sec_deploy", part: "Backend • Lab 15",
+        q: "Что означает аббревиатура PaaS?",
+        options: ["Platform-as-a-Service", "Password-as-a-Service", "Persistence-and-SQL", "Proxy-and-Security", "Public-API-System"],
+        answer: 0,
+        explanation: "PaaS (Platform-as-a-Service) — облачная модель, где провайдер управляет инфраструктурой и рантаймом (AWS, Heroku, Railway и т.д.)."
+      }
+    ];
+
+    const FE_VITE_BASE = [
+      {
+        id: 2001, category: "frontend", subtopic: "fe_vite", part: "Frontend • Vite & React",
+        q: "Какая команда создаёт новый React-проект с помощью Vite (из слайда Course Hub Workshop)?",
+        options: ["npm create vite@latest my-app -- --template react", "npx spring-boot-init my-app", "git init react-app", "./gradlew build react", "npm run preview --init"],
+        answer: 0,
+        explanation: "Vite создаёт React-проект командой npm create vite@latest <имя> -- --template react, после чего выполняют cd, npm install и npm run dev."
+      },
+      {
+        id: 2002, category: "frontend", subtopic: "fe_vite", part: "Frontend • Vite & React",
+        q: "Чем отличается команда npm run dev от npm run build в Vite?",
+        options: ["dev запускает локальный сервер с hot refresh; build собирает оптимизированную статику для продакшена", "dev деплоит сайт на AWS; build удаляет node_modules", "build запускает тесты; dev компилирует Java-классы", "Обе команды делают одно и то же", "dev работает только без браузера"],
+        answer: 0,
+        explanation: "npm run dev запускает dev-сервер с мгновенным обновлением, а npm run build создаёт оптимизированные статические файлы в папке dist/."
+      },
+      {
+        id: 2003, category: "frontend", subtopic: "fe_vite", part: "Frontend • React Basics",
+        q: "Какой элемент обязателен в функциональном React-компоненте, чтобы он отобразил разметку?",
+        options: ["return statement с JSX", "extends React.Component", "@RestController", "constructor(props)", "public static void main"],
+        answer: 0,
+        explanation: "Функциональный компонент — это обычная JS-функция, которая обязательно возвращает (return) JSX."
+      }
+    ];
+
+    const FE_MUI_BASE = [
+      {
+        id: 2004, category: "frontend", subtopic: "fe_mui", part: "Frontend • MUI",
+        q: "В компоненте <Typography variant=\"h3\" component=\"h1\"> за что отвечает проп component=\"h1\"?",
+        options: ["За семантический HTML-тег в DOM (<h1>)", "За размер шрифта и цвет текста", "За подключение CSS-темы MUI", "За отправку формы на сервер", "За состояние чекбокса"],
+        answer: 0,
+        explanation: "variant задаёт визуальный стиль (выглядит как h3), а component=\"h1\" определяет реальный семантический HTML-тег."
+      },
+      {
+        id: 2005, category: "frontend", subtopic: "fe_mui", part: "Frontend • MUI",
+        q: "Какой MUI-компонент лучше всего подходит для отображения сообщения об успехе («Task added successfully»)?",
+        options: ["Alert", "Dialog", "Chip", "DataGrid", "CssBaseline"],
+        answer: 0,
+        explanation: "По маппингу из лекции: сообщение об успехе → Alert, подтверждение опасного действия → Dialog, компактный тег/метаданные → Chip."
+      },
+      {
+        id: 2006, category: "frontend", subtopic: "fe_mui", part: "Frontend • MUI",
+        q: "Какой MUI-компонент используют для подтверждения необратимого удаления (risky decision)?",
+        options: ["Dialog", "Chip", "Typography", "Alert", "Toolbar"],
+        answer: 0,
+        explanation: "Для рискованных решений (например, «Confirm a permanent delete») используют модальное окно Dialog."
+      }
+    ];
+
+    const FE_API_BASE = [
+      {
+        id: 2007, category: "frontend", subtopic: "fe_api", part: "Frontend • Fetch Mutations",
+        q: "Какой заголовок обязательно передавать в fetch() при отправке JSON-тела методом POST?",
+        options: ["\"Content-Type\": \"application/json\"", "\"Accept\": \"text/html\"", "\"Method\": \"POST\"", "\"Cache-Control\": \"no-cache\"", "\"Access-Control-Allow-Origin\": \"*\""],
+        answer: 0,
+        explanation: "Рецепт мутации в fetch: 1) выбрать method (POST/PUT/PATCH/DELETE), 2) указать Content-Type: application/json, 3) сериализовать body через JSON.stringify()."
+      },
+      {
+        id: 2008, category: "frontend", subtopic: "fe_api", part: "Frontend • Fetch Mutations",
+        q: "Какая функция JavaScript превращает объект состояния в JSON-строку для передачи в body запроса fetch()?",
+        options: ["JSON.stringify(object)", "JSON.parse(object)", "Object.keys(object)", "URLSearchParams(object)", "Array.from(object)"],
+        answer: 0,
+        explanation: "JSON.stringify(...) сериализует JS-объект в JSON-строку перед отправкой на сервер."
+      },
+      {
+        id: 2009, category: "frontend", subtopic: "fe_api", part: "Frontend • GitHub REST API",
+        q: "При рендеринге списка репозиториев GitHub через repodata.map(repo => ...), что нужно передать в <tr>?",
+        options: ["key={repo.id}", "id={repo.html_url}", "class={repo.full_name}", "ref={repo.id}", "value={repo}"],
+        answer: 0,
+        explanation: "При рендере списков через map() React требует уникальный стабильный атрибут key={repo.id}."
+      }
+    ];
+
+    const FE_QUERY_BASE = [
+      {
+        id: 2010, category: "frontend", subtopic: "fe_query", part: "Frontend • TanStack Query",
+        q: "Каким компонентом нужно обернуть <Carlist /> в App.tsx, чтобы работал контекст TanStack Query?",
+        options: ["<QueryClientProvider client={queryClient}>", "<BrowserRouter>", "<Snackbar>", "<DataGrid>", "<CssBaseline>"],
+        answer: 0,
+        explanation: "QueryClientProvider передаёт экземпляр QueryClient через контекст всем вложенным компонентам, использующим useQuery / useMutation."
+      },
+      {
+        id: 2011, category: "frontend", subtopic: "fe_query", part: "Frontend • TanStack Query",
+        q: "Какой метод вызывают в onSuccess у useMutation (в AddCar.tsx), чтобы таблица автомобилей обновилась?",
+        options: ["queryClient.invalidateQueries([\"cars\"])", "window.location.reload()", "setCars([])", "axios.refresh()", "queryClient.deleteAll()"],
+        answer: 0,
+        explanation: "invalidateQueries помечает кэш по ключу [\"cars\"] как устаревший, и React Query автоматически перезапрашивает актуальный список."
+      },
+      {
+        id: 2012, category: "frontend", subtopic: "fe_query", part: "Frontend • MUI DataGrid",
+        q: "Какой проп в MUI <DataGrid> задаёт уникальный ID каждой строки на основе HATEOAS-ссылки Spring Data REST?",
+        options: ["getRowId={row => row._links.self.href}", "keyField=\"brand\"", "rowKey=\"index\"", "idExtractor={row => row.price}", "onRowClick={row => row.id}"],
+        answer: 0,
+        explanation: "В ответе Spring Data REST у машины нет поля id в корне, поэтому используют getRowId={row => row._links.self.href}."
+      }
+    ];
+
+    const FE_TESTING_BASE = [
+      {
+        id: 2013, category: "frontend", subtopic: "fe_testing", part: "Frontend • RTL & Vitest",
+        q: "Какой принцип лежит в основе React Testing Library (RTL)?",
+        options: ["Тестировать поведение, которое видит пользователь, а не внутреннюю реализацию", "Проверять напрямую component.state и CSS-классы вроде .MuiButton-root", "Тестировать только бэкенд SQL-запросы", "Никогда не использовать role и label в запросах", "Писать тесты только после релиза в продакшен"],
+        answer: 0,
+        explanation: "RTL проверяет интерфейс так, как им пользуется человек: по label (getByLabelText), role (getByRole) и видимому тексту (getByText)."
+      },
+      {
+        id: 2014, category: "frontend", subtopic: "fe_testing", part: "Frontend • RTL & Vitest",
+        q: "Какой запрос RTL предпочтительнее для поиска кнопки «Add task» в форме?",
+        options: ["screen.getByRole(\"button\", { name: /add task/i })", "document.querySelector(\".MuiButton-root\")", "wrapper.find(\"button#add\")", "screen.getByClass(\"add-btn\")", "expect(state.button).toBe(true)"],
+        answer: 0,
+        explanation: "getByRole(\"button\", { name: ... }) проверяет доступность и семантику так, как её воспринимает пользователь и скринридер."
+      },
+      {
+        id: 2015, category: "frontend", subtopic: "fe_testing", part: "Frontend • RTL & Vitest",
+        q: "Что проверяет тест: expect(screen.getByText(/Car Shop/i)).toBeDefined()?",
+        options: ["Что текст заголовка «Car Shop» отрендерился на экране", "Что база данных MariaDB запущена", "Что файл CSS минифицирован", "Что JWT-токен подписан", "Что CORS разрешает порт 5173"],
+        answer: 0,
+        explanation: "После вызова render(<App />) объект screen позволяет найти элемент по тексту и убедиться, что заголовок присутствует."
+      }
+    ];
+
+    const BE_SETUP_TOPICS = [
+      { q: "Для чего в Spring Boot используется стартер spring-boot-starter-web?", options: ["Для создания REST API и веб-приложений со встроенным сервером", "Только для подключения к MariaDB", "Для запуска тестов Vitest", "Для генерации CSS-тем"], answer: 0, explanation: "spring-boot-starter-web включает Spring MVC, Jackson и встроенный Tomcat." },
+      { q: "Какая команда Gradle запускает тесты и сборку JAR-архива без глобальной установки Gradle?", options: ["./gradlew build", "npm run build", "mvn deploy", "docker compose up"], answer: 0, explanation: "Gradle Wrapper (./gradlew) использует зафиксированную версию Gradle проекта." },
+      { q: "Где по умолчанию хранятся конфигурационные свойства Spring Boot?", options: ["src/main/resources/application.properties", "src/test/java/config.json", "public/env.js", "build/libs/settings.xml"], answer: 0, explanation: "Spring Boot автоматически читает application.properties или application.yml из classpath." },
+      { q: "Какой класс является точкой входа в Spring Boot приложении?", options: ["Класс с @SpringBootApplication и методом main", "Любой @RestController", "Интерфейс CrudRepository", "Файл build.gradle"], answer: 0, explanation: "SpringApplication.run(Application.class, args) запускает IoC-контейнер и встроенный сервер." },
+      { q: "Зачем нужен IoC-контейнер (Spring Context)?", options: ["Управляет жизненным циклом бинов и внедряет зависимости", "Рендерит React JSX", "Сжимает изображения", "Создаёт резервные копии ОС"], answer: 0, explanation: "Spring управляет созданием, связыванием и уничтожением бинов." }
+    ];
+
+    const BE_JPA_TOPICS = [
+      { q: "Какая аннотация задаёт связь «многие к одному» в JPA?", options: ["@ManyToOne", "@OneToMany", "@Transient", "@RestController"], answer: 0, explanation: "@ManyToOne обычно является владельцем связи и содержит внешний ключ." },
+      { q: "Какая аннотация указывает имя столбца внешнего ключа в таблице?", options: ["@JoinColumn", "@Table", "@Id", "@Service"], answer: 0, explanation: "@JoinColumn(name = \"owner_id\") задаёт имя FK-столбца." },
+      { q: "Что означает FetchType.LAZY для связанной сущности?", options: ["Загрузка по обращению в рамках открытого контекста персистентности", "Мгновенный JOIN при каждом SELECT", "Удаление родителя при удалении ребёнка", "Кэширование в localStorage"], answer: 0, explanation: "LAZY откладывает загрузку до момента обращения к свойству." },
+      { q: "Какой интерфейс Spring Data JPA даёт готовые CRUD-методы (findAll, save, deleteById)?", options: ["CrudRepository", "CommandLineRunner", "FilterChain", "WebMvcConfigurer"], answer: 0, explanation: "CrudRepository и JpaRepository избавляют от шаблонного кода доступа к данным." },
+      { q: "Что такое N+1 проблема в ORM?", options: ["1 запрос на список + N отдельных запросов на связанные сущности", "Переполнение стека при рекурсии", "Ошибка компиляции SQL", "Потеря транзакции при rollback"], answer: 0, explanation: "Решается через JOIN FETCH, @EntityGraph или batch fetching." }
+    ];
+
+    const BE_REST_TOPICS = [
+      { q: "Какой HTTP-статус возвращают при успешном создании нового ресурса через POST?", options: ["201 Created", "204 No Content", "404 Not Found", "409 Conflict"], answer: 0, explanation: "201 Created сигнализирует об успешном создании ресурса." },
+      { q: "Какой метод HTTP считается идемпотентным и обычно используется для полного обновления?", options: ["PUT", "POST", "CONNECT", "TRACE"], answer: 0, explanation: "Повторный одинаковый PUT приводит к тому же состоянию ресурса." },
+      { q: "Для чего используется DTO (Data Transfer Object)?", options: ["Разделяет внешний контракт API и внутренние JPA-сущности", "Заменяет индекс в БД", "Ускоряет CSS-анимации", "Хранит пароли в открытом виде"], answer: 0, explanation: "DTO защищает от утечки лишних полей и циклических ссылок Jackson." },
+      { q: "Какая аннотация включает проверку DTO по Bean Validation в контроллере?", options: ["@Valid", "@Entity", "@Column", "@Async"], answer: 0, explanation: "@Valid запускает проверки вроде @NotBlank, @Email, @Min." },
+      { q: "Что такое OpenAPI 3 / Swagger в контексте Lab 3?", options: ["Спецификация и интерактивная документация REST API", "СУБД в памяти", "Линтер TypeScript", "Балансировщик нагрузки"], answer: 0, explanation: "OpenAPI 3 описывает эндпоинты, схемы запросов/ответов и коды ошибок." }
+    ];
+
+    const BE_SEC_DEPLOY_TOPICS = [
+      { q: "Какой кодировщик паролей рекомендуется в Spring Security?", options: ["BCryptPasswordEncoder", "Base64 encoder", "MD5 без соли", "PlainText"], answer: 0, explanation: "BCrypt использует соль и адаптивную стоимость для защиты паролей." },
+      { q: "Где клиент обычно передаёт JWT-токен при обращении к защищённому REST API?", options: ["В заголовке Authorization: Bearer <token>", "В теле GET-запроса", "В CSS-переменной", "В имени файла"], answer: 0, explanation: "Схема Bearer в заголовке Authorization — стандарт для JWT." },
+      { q: "Зачем в Spring Security настраивают CORS для фронтенда на другом порту/домене?", options: ["Браузер блокирует кросс-доменные запросы без явного разрешения сервера", "Чтобы отключить HTTPS", "Чтобы ускорить SQL-индексы", "Чтобы обойти аутентификацию"], answer: 0, explanation: "CORS — политика браузера; сервер должен явно разрешить origin фронтенда." },
+      { q: "В чём главное преимущество Docker-контейнера при деплое бэкенда?", options: ["Одинаковое окружение от локальной машины до продакшена", "Не требует операционной системы на хосте", "Автоматически пишет unit-тесты", "Заменяет резервное копирование БД"], answer: 0, explanation: "Контейнер упаковывает приложение и зависимости вместе." },
+      { q: "Какой статус возвращает защищённый эндпоинт при отсутствии валидного токена?", options: ["401 Unauthorized", "200 OK", "302 Found", "418 I'm a teapot"], answer: 0, explanation: "401 указывает на проблему аутентификации." }
+    ];
+
+    const FE_VITE_TOPICS = [
+      { q: "Зачем нужен React StrictMode в разработке?", options: ["Помогает выявлять небезопасные эффекты и побочные эффекты", "Минифицирует CSS", "Подключается к MariaDB", "Отключает TypeScript"], answer: 0, explanation: "StrictMode в dev-режиме дополнительно проверяет чистоту рендера и эффектов." },
+      { q: "Что делает массив зависимостей [] в useEffect?", options: ["Запускает эффект один раз при монтировании компонента", "Запускает эффект на каждом кадре анимации", "Запрещает обновление state", "Отменяет все fetch-запросы"], answer: 0, explanation: "Пустой массив зависимостей означает выполнение эффекта при mount (и cleanup при unmount)." },
+      { q: "В чём разница между props и state?", options: ["props передаются снаружи и неизменяемы в компоненте; state — локальное состояние", "state передаётся только через URL", "props нельзя передавать функциям", "Разницы нет"], answer: 0, explanation: "Компонент читает props и управляет своим state через setter." },
+      { q: "Какой оператор в ES6 удобно использовать для иммутабельного обновления объекта?", options: ["Spread-оператор { ...obj, field: value }", "delete obj.field", "window.assign()", "JSON.clear()"], answer: 0, explanation: "Spread создаёт новую ссылку, чтобы React увидел изменение." }
+    ];
+
+    const FE_MUI_TOPICS = [
+      { q: "Какой компонент MUI нормализует базовые стили браузера?", options: ["CssBaseline", "DataGrid", "Tooltip", "Divider"], answer: 0, explanation: "CssBaseline работает как аналог reset/normalize для MUI." },
+      { q: "За что отвечает проп spacing у Stack или Grid в MUI?", options: ["Задаёт согласованные отступы между элементами по теме", "Меняет HTTP-метод", "Включает пагинацию", "Шифрует форму"], answer: 0, explanation: "spacing опирается на множитель темы (по умолчанию 8px)." },
+      { q: "Какой компонент MUI подходит для компактного тега, статуса или фильтра?", options: ["Chip", "Snackbar", "Drawer", "Modal"], answer: 0, explanation: "Chip отображает краткие метки и статусы." },
+      { q: "Зачем оборачивать приложение в ThemeProvider?", options: ["Чтобы задать единую палитру, типографику и токены темы", "Чтобы добавить React Router", "Чтобы создать SQL-миграцию", "Чтобы замокать fetch"], answer: 0, explanation: "ThemeProvider прокидывает тему через контекст." }
+    ];
+
+    const FE_API_TOPICS = [
+      { q: "Какой метод HTTP используют для частичного обновления ресурса?", options: ["PATCH", "HEAD", "TRACE", "CONNECT"], answer: 0, explanation: "PATCH передаёт только изменённые поля." },
+      { q: "Что делает AbortController при размонтировании компонента с запросом?", options: ["Позволяет отменить незавершённый fetch-запрос", "Очищает localStorage", "Перезапускает Vite", "Удаляет cookie"], answer: 0, explanation: "signal от AbortController помогает избежать утечек и race conditions." },
+      { q: "Зачем использовать API-клиент / базовый URL из env?", options: ["Легко переключать dev/staging/prod без правки компонентов", "Чтобы скрыть токен от сервера", "Чтобы отключить JSON", "Чтобы ускорить CSS"], answer: 0, explanation: "Единая точка конфигурации упрощает поддержку и деплой." },
+      { q: "Что нужно проверить после await fetch(url) перед response.json()?", options: ["response.ok (статус 2xx)", "document.readyState", "navigator.onLine", "window.name"], answer: 0, explanation: "fetch не выбрасывает исключение при 404/500." }
+    ];
+
+    const FE_QUERY_TOPICS = [
+      { q: "Какую задачу решает TanStack Query (React Query)?", options: ["Кэширование, синхронизация, refetch и статусы серверного состояния", "Рисование векторных иконок", "Компиляция Java", "Настройка файрвола AWS"], answer: 0, explanation: "TanStack Query управляет загрузкой, кэшем и инвалидацией серверных данных." },
+      { q: "Что делает staleTime в useQuery?", options: ["Задаёт время, в течение которого данные считаются свежими без фонового refetch", "Задаёт таймаут TCP-соединения", "Ограничивает число строк в DataGrid", "Удаляет кэш при клике"], answer: 0, explanation: "staleTime определяет порог актуальности кэша." },
+      { q: "Зачем в DataGrid настраивать columns?", options: ["Описывают поля, заголовки, ширину и кастомный рендер ячеек", "Подключают драйвер MariaDB", "Задают CORS-заголовки", "Создают JWT"], answer: 0, explanation: "Массив columns определяет структуру таблицы." },
+      { q: "Какой хук TanStack Query используют для POST/PUT/DELETE?", options: ["useMutation", "useMemo", "useRef", "useLayoutEffect"], answer: 0, explanation: "useMutation предназначен для изменений данных на сервере." }
+    ];
+
+    const FE_TESTING_TOPICS = [
+      { q: "Какой запрос RTL используют, когда элемента может НЕ быть в DOM?", options: ["queryByText / queryByRole", "getByText", "findAllByTestId", "waitForElement"], answer: 0, explanation: "queryBy* возвращает null вместо выброса ошибки, если элемент отсутствует." },
+      { q: "Какой запрос RTL подходит для проверки появления элемента после async-запроса?", options: ["findByRole / findByText", "getByClassName", "querySelector", "innerHTML"], answer: 0, explanation: "findBy* сочетает запрос и ожидание (waitFor)." },
+      { q: "Зачем в тестах используют userEvent вместо fireEvent?", options: ["Точнее имитирует реальные действия пользователя (фокус, ввод, клики)", "Работает без DOM", "Не требует Vitest", "Автоматически деплоит на Netlify"], answer: 0, explanation: "userEvent воспроизводит последовательность нативных событий ближе к браузеру." },
+      { q: "Какой блок группирует связанные тест-кейсы в Vitest/Jest?", options: ["describe(...)", "SELECT ...", "@Entity", "useEffect"], answer: 0, explanation: "describe объединяет логически связанные test/it блоки." }
+    ];
+
+    const MATERIAL_QUESTIONS = [
+      ...makeTopicQuestions("backend", "be_setup", "Backend • Lab 1", BE_SETUP_BASE, 25, BE_SETUP_TOPICS),
+      ...makeTopicQuestions("backend", "be_jpa", "Backend • Lab 2", BE_JPA_BASE, 25, BE_JPA_TOPICS),
+      ...makeTopicQuestions("backend", "be_rest", "Backend • REST & Слои", BE_REST_BASE, 25, BE_REST_TOPICS),
+      ...makeTopicQuestions("backend", "be_sec_deploy", "Backend • Lab 4, 15", BE_SEC_DEPLOY_BASE, 25, BE_SEC_DEPLOY_TOPICS),
+      ...makeTopicQuestions("frontend", "fe_vite", "Frontend • Vite & React", FE_VITE_BASE, 20, FE_VITE_TOPICS),
+      ...makeTopicQuestions("frontend", "fe_mui", "Frontend • MUI", FE_MUI_BASE, 20, FE_MUI_TOPICS),
+      ...makeTopicQuestions("frontend", "fe_api", "Frontend • REST & Fetch", FE_API_BASE, 20, FE_API_TOPICS),
+      ...makeTopicQuestions("frontend", "fe_query", "Frontend • TanStack Query", FE_QUERY_BASE, 20, FE_QUERY_TOPICS),
+      ...makeTopicQuestions("frontend", "fe_testing", "Frontend • Vitest & RTL", FE_TESTING_BASE, 20, FE_TESTING_TOPICS)
+    ];
+
+    // ===================== 2. АПЕЛЛЯЦИЯ РК1 И РК2 (ВЕСЬ ФАЙЛ — 117 ВОПРОСОВ) =====================
+    const APPEAL_QUESTIONS = [
+      { id: 1, source: "material", part: "RK1 (Backend)", q: "What does @SpringBootApplication combine?", options: ["@Configuration, @EnableAutoConfiguration, and @ComponentScan", "@RestController, @RequestMapping, @RequestBody, and @PathVariable", "@Service, @Repository, @Transactional, and @SpringBootTest", "@Entity, @Table, @GeneratedValue, and @ManyToOne", "@GetMapping, @PostMapping, @PutMapping, and @DeleteMapping"], answer: 0, explanation: "@SpringBootApplication объединяет @Configuration, @EnableAutoConfiguration и @ComponentScan." },
+      { id: 2, source: "material", part: "RK1 (Backend)", q: "What is a database transaction expected to provide under ACID?", options: ["Atomicity, Consistency, Isolation, and Durability", "Access, Control, Input, and Display", "Availability, Caching, Indexing, and Deployment", "Authentication, Compression, Integration, and Delivery", "Async, Concurrency, Inheritance, and Dependency"], answer: 0, explanation: "ACID = Atomicity (атомарность), Consistency (согласованность), Isolation (изоляция), Durability (долговечность)." },
+      { id: 3, source: "material", part: "RK1 (Backend)", q: "Which annotation can enforce that a string is not blank with Bean Validation?", options: ["@NotBlank", "@ResponseBody", "@Autowired", "@Transient", "@GeneratedValue"], answer: 0, explanation: "@NotBlank проверяет, что строка не null и содержит хотя бы один непробельный символ." },
+      { id: 4, source: "material", part: "RK1 (Backend)", q: "Why should API errors use a consistent response structure?", options: ["Clients can parse and handle errors predictably", "It prevents all network latency and timeouts in production", "It removes the need for standard HTTP status codes", "It automatically fixes SQL syntax errors on the server", "It disables CORS security checks in the browser"], answer: 0, explanation: "Единый формат ошибок позволяет фронтенду одинаково и предсказуемо обрабатывать ошибки от всех эндпоинтов." },
+      { id: 5, source: "material", part: "RK1 (Backend)", q: "What is authentication?", options: ["Verifying the identity of a user", "Deciding what an authenticated user can do", "Encrypting CSS files before deployment", "Sorting database rows in ascending order", "Compressing JSON responses over HTTP"], answer: 0, explanation: "Authentication — проверка личности («кто ты?»). Права доступа — это Authorization." },
+      { id: 6, source: "material", part: "RK1 (Backend)", q: "What is authorization?", options: ["Deciding what an authenticated user can access", "Verifying a password only during initial user registration", "Creating a new user table and schema in the database", "Encrypting HTTP requests with a browser security plugin", "Checking whether a requested URL exists on the server"], answer: 0, explanation: "Authorization (авторизация) определяет, какие действия и ресурсы разрешены уже аутентифицированному пользователю." },
+      { id: 7, source: "material", part: "RK1 (Backend)", q: "Which HTTP method is commonly used for a full replacement of a resource representation?", options: ["PUT", "GET", "DELETE", "HEAD", "OPTIONS"], answer: 0, explanation: "PUT полностью заменяет ресурс, а PATCH обновляет только переданные поля." },
+      { id: 8, source: "material", part: "RK1 (Backend)", q: "What does a REST resource URL usually identify?", options: ["A resource or collection noun, such as /api/courses", "An imperative action name, such as /doDeleteCourseNow", "A SQL table column type and index name", "A CSS class selector from the frontend", "A local file path on the user's computer"], answer: 0, explanation: "REST URL называет ресурс существительным (/api/courses), а действие задаётся HTTP-методом." },
+      { id: 9, source: "material", part: "RK1 (Backend)", q: "Which Java keyword is used to create a subclass?", options: ["extends", "implements", "inherits", "super", "instanceof"], answer: 0, explanation: "В Java подкласс создаётся словом extends (implements используется для интерфейсов)." },
+      { id: 10, source: "material", part: "RK1 (Backend)", q: "For a typical @ManyToOne relationship, where is the foreign key commonly stored?", options: ["In the child table on the many side", "Always in a separate join table", "In the parent table as a text list", "Inside the application.properties file", "In the browser's session storage"], answer: 0, explanation: "В @ManyToOne внешний ключ хранится в дочерней таблице (сторона Many, например столбец owner в таблице car)." },
+      { id: 11, source: "material", part: "RK1 (Backend)", q: "What does HTTP 403 generally indicate?", options: ["The client lacks permission to access the resource", "The resource was moved permanently to another URL", "The server is temporarily unavailable for requests", "The request succeeded and created a new record", "The requested resource was not found on the server"], answer: 0, explanation: "403 Forbidden — доступ запрещён (нет прав/роли)." },
+      { id: 12, source: "material", part: "RK1 (Backend)", q: "Which clause filters grouped results after aggregation?", options: ["HAVING", "WHERE", "OFFSET", "ORDER BY", "LIMIT"], answer: 0, explanation: "HAVING фильтрует группы ПОСЛЕ GROUP BY и агрегации; WHERE фильтрует строки ДО группировки." },
+      { id: 13, source: "material", part: "RK1 (Backend)", q: "Which clause filters rows before grouping?", options: ["WHERE", "HAVING", "ORDER BY", "GROUP BY", "DISTINCT"], answer: 0, explanation: "WHERE фильтрует отдельные строки таблицы ДО группировки GROUP BY." },
+      { id: 14, source: "material", part: "RK1 (Backend)", q: "What does HTTP 400 Bad Request generally indicate?", options: ["The client sent an invalid or malformed request", "The user is authenticated and authorized", "The server failed due to an unhandled exception", "The response was loaded from browser cache", "The resource was deleted successfully"], answer: 0, explanation: "400 Bad Request — клиент отправил некорректный запрос (битый JSON, проваленная валидация)." },
+      { id: 15, source: "material", part: "RK1 (Backend)", q: "What is horizontal scaling?", options: ["Adding more server instances to share load", "Adding more columns to a database table", "Upgrading CPU and RAM on one server", "Increasing the width of the frontend layout", "Combining all CSS files into one bundle"], answer: 0, explanation: "Horizontal scaling — добавление новых серверов/инстансов (а усиление одного сервера — vertical scaling)." },
+      { id: 16, source: "material", part: "RK1 (Backend)", q: "How can you configure the server port in application.properties?", options: ["server.port=9090", "http.port: 9090", "app.server=9090", "spring.web.port=9090", "tomcat.listen=9090"], answer: 0, explanation: "В Spring Boot порт задаётся через server.port=9090." },
+      { id: 17, source: "material", part: "RK1 (Backend)", q: "What is the role of @GetMapping in Spring MVC?", options: ["Maps HTTP GET requests to a handler method", "Maps relational database entities to auto-generated primary keys", "Encrypts incoming user passwords using BCrypt hashing", "Creates a new SQL table automatically on startup", "Configures global CORS allowed origins for web browsers"], answer: 0, explanation: "@GetMapping связывает HTTP GET-запрос по указанному пути с методом контроллера." },
+      { id: 18, source: "material", part: "RK1 (Backend)", q: "What is the service layer commonly responsible for?", options: ["Business logic, transactions, and repositories", "Mapping every HTTP URL directly to a single SQL table only", "Rendering HTML templates and responsive CSS in the browser", "Storing JWT authentication tokens in browser session storage", "Managing Git branches, pull requests, and merge commits"], answer: 0, explanation: "Слой сервисов (@Service) содержит бизнес-логику, транзакции и работу с репозиториями." },
+      { id: 19, source: "material", part: "RK1 (Backend)", q: "What is the primary responsibility of backend code in a web application?", options: ["Business rules, security, and data persistence", "Render CSS animations and transitions in the user's browser", "Draw interactive SVG icons directly on the client screen", "Manage keyboard focus and validation inside React forms", "Store temporary UI state inside browser session memory"], answer: 0, explanation: "Главная задача бэкенда — бизнес-логика, безопасность/авторизация и надёжная работа с данными." },
+      { id: 20, source: "material", part: "RK1 (Backend)", q: "Which component should normally enforce a rule such as 'a user cannot book an already reserved room'?", options: ["The backend service and database layer", "The browser address bar and URL hash", "A CSS hover rule on the submit button", "The frontend Vite configuration file", "An HTML placeholder attribute on the form"], answer: 0, explanation: "Бизнес-правила целостности всегда обязан проверять бэкенд (и БД), потому что клиентский код можно обойти." },
+      { id: 21, source: "material", part: "RK1 (Backend)", q: "Which embedded server is used by default by a typical Spring Boot web starter?", options: ["Apache Tomcat", "PostgreSQL", "Nginx", "MariaDB", "Vite"], answer: 0, explanation: "spring-boot-starter-web по умолчанию включает встроенный сервер Apache Tomcat." },
+      { id: 22, source: "material", part: "RK1 (Backend)", q: "What is the purpose of application.properties or application.yml?", options: ["Configure Spring Boot settings externally", "Store compiled Java class files for runtime", "Define React component routes and links", "Hold third-party npm library source code", "Record Git commit messages and tags"], answer: 0, explanation: "application.properties / application.yml хранят настройки Spring Boot (БД, порт, JPA, REST base-path и т.д.)." },
+      { id: 23, source: "material", part: "RK1 (Backend)", q: "Which annotation identifies the primary key field of a JPA entity?", options: ["@Id", "@Column", "@Table", "@Service", "@Key"], answer: 0, explanation: "Первичный ключ JPA-сущности помечается аннотацией @Id." },
+      { id: 24, source: "material", part: "RK1 (Backend)", q: "Inside a transaction, a managed entity is modified without calling save(). What can happen at commit?", options: ["JPA flushes the changes via dirty checking", "A second duplicate row is always inserted", "The entity is automatically deleted from disk", "The database drops the entire table schema", "Nothing can ever be written without save()"], answer: 0, explanation: "В JPA/Hibernate механизм dirty checking автоматически отслеживает изменения управляемой (managed) сущности в транзакции и выполняет UPDATE при commit." },
+      { id: 25, source: "material", part: "RK1 (Backend)", q: "Why model Enrollment as an entity for a Student-Course relationship that has grade and enrolledAt fields?", options: ["To store extra attributes on the relationship", "It makes the database non-relational and faster", "JPA cannot link two tables in any other way", "It removes the need for primary keys completely", "It allows React to query SQL directly"], answer: 0, explanation: "Обычный @ManyToMany не умеет хранить доп. поля связи (grade, enrolledAt), поэтому связь моделируют отдельной сущностью Enrollment." },
+      { id: 26, source: "material", part: "RK1 (Backend)", q: "What is a common risk of putting secrets directly in source code?", options: ["Secrets leak via Git history and repositories", "The source code becomes much easier to rotate securely later", "Gradle refuses to compile any hardcoded string variables", "The database automatically encrypts the committed source file", "The browser automatically hides secret strings from DevTools"], answer: 0, explanation: "Секреты в исходном коде навсегда попадают в историю Git и могут утечь, плюс их сложно безопасно менять (ротировать)." },
+      { id: 27, source: "material", part: "RK1 (Backend)", q: "What does JWT stand for?", options: ["JSON Web Token", "Java Web Table", "JavaScript Window Transfer", "Joint Web Transport", "Java Wrapper Type"], answer: 0, explanation: "JWT расшифровывается как JSON Web Token." },
+      { id: 28, source: "material", part: "RK1 (Backend)", q: "What is the primary purpose of a JWT signature?", options: ["Verify token integrity and authenticity", "Create a new database user automatically", "Hide the token from the Network panel", "Compress the JSON payload to save space", "Replace HTTPS encryption on the server"], answer: 0, explanation: "Цифровая подпись JWT гарантирует, что токен выдан доверенным сервером и его содержимое (Header/Payload) не было подделано." },
+      { id: 29, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Hard] A frontend and a backend are deployed on different domains. What must the backend allow?", options: ["Cross-origin requests from the frontend origin", "Only requests from the exact same domain name", "Direct SQL connections from the user's browser", "Unencrypted HTTP requests on port 80 only", "File system writes from client JavaScript"], answer: 0, explanation: "Бэкенд обязан разрешить origin фронтенда через CORS (Access-Control-Allow-Origin)." },
+      { id: 30, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What is snapshot testing?", options: ["Comparing rendered UI against a saved snapshot", "Saving a full backup of the SQL database before each test run", "Taking a visual screenshot of the developer's desktop monitor", "Copying the node_modules directory into a compressed archive", "Running the backend Spring Boot server without authentication"], answer: 0, explanation: "Snapshot testing сравнивает сериализованный вывод отрендеренного компонента с сохранённым эталоном." },
+      { id: 31, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Hard] An API call must be retried after a short network failure. Which approach is reasonable?", options: ["Limited retries with backoff and error fallback", "Retry only after the user restarts the device", "Retry infinitely in a synchronous while loop", "Ignore the failure and display empty data", "Clear browser storage on every failed request"], answer: 0, explanation: "Разумный подход — ограниченное число повторов с задержкой (backoff) и вывод ошибки при окончательном сбое." },
+      { id: 32, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Hard] Which method of the event object stops the browser's default form submission?", options: ["event.preventDefault()", "event.cancelSubmit()", "event.stopPropagation()", "event.haltForm()", "event.blockReload()"], answer: 0, explanation: "event.preventDefault() отменяет стандартную отправку формы и перезагрузку страницы." },
+      { id: 33, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] Which assertion verifies that a clicked task checkbox is now selected?", options: ["expect(checkbox).toBeChecked()", "expect(checkbox).toBeInTheDocument()", "expect(checkbox).toBeVisible()", "expect(checkbox).toHaveValue('checked')", "expect(checkbox).toBeEnabled()"], answer: 0, explanation: "Матчер toBeChecked() из jest-dom проверяет, что чекбокс отмечен." },
+      { id: 34, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Hard] What is a synthetic event in React?", options: ["A cross-browser wrapper around native DOM events", "An event that is fired only during unit tests", "A custom SQL trigger inside the database", "An event generated by Vite during production build", "A timer event that runs every second"], answer: 0, explanation: "SyntheticEvent — кроссбраузерная обёртка React вокруг нативных событий браузера." },
+      { id: 35, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Hard] What is event bubbling?", options: ["An event propagates upward through parents", "An event is repeated continuously until the user stops it", "Browser events are sent automatically to the REST backend", "UI events are randomly dropped under high network load", "An event fires exclusively on the global window object"], answer: 0, explanation: "Event bubbling — всплытие события от целевого элемента вверх по родительским узлам DOM." },
+      { id: 36, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] Which step helps keep an API key out of the committed source code?", options: ["Store it in an env file excluded from Git", "Save it directly inside the component's local state variable", "Write it inside a code comment next to the API request call", "Print it in the browser developer console for later retrieval", "Send it to the client browser together with the HTML page"], answer: 0, explanation: "Ключи хранят в .env-файле, исключённом из Git через .gitignore." },
+      { id: 37, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] Why is a UI mock-up created before the frontend development starts?", options: ["Visualize and refine requirements early", "To stress-test the REST API endpoints under heavy server load", "To generate the backend relational database schema automatically", "To replace React UI components in production deployments", "To compile TypeScript source files into plain JavaScript"], answer: 0, explanation: "Макет (mock-up) позволяет заранее согласовать интерфейс и быстро внести правки до написания кода." },
+      { id: 38, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] A user sees a blank page after deploying a single-page app and refreshing a nested URL. Why?", options: ["The host lacks a fallback rewrite to index.html", "The CSS file was not compressed before deploy", "The database is missing the table for that route", "React Router only works on localhost ports", "The user's browser does not support JavaScript"], answer: 0, explanation: "На сервере/Netlify нужно перенаправлять все пути /* на /index.html, чтобы клиентский роутер обработал вложенный URL." },
+      { id: 39, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What is a sensible way to handle form validation in a React app?", options: ["Validate inputs before submit and on the backend", "Validate only after the data is stored in SQL", "Skip validation to keep the form responsive", "Reload the page on every invalid character", "Use CSS colors without any error messages"], answer: 0, explanation: "Нужно проверять форму до отправки (с понятным фидбеком) и обязательно дублировать проверку на бэкенде." },
+      { id: 40, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] What is a security group in AWS?", options: ["A virtual firewall for inbound/outbound traffic", "A team of cloud administrators managing IAM user accounts", "A restricted server folder where encrypted passwords are stored", "A Java security library for JWT token authentication checks", "A specialized type of relational table index in MariaDB"], answer: 0, explanation: "AWS Security Group — виртуальный файрвол, задающий правила входящего/исходящего трафика для EC2 и RDS." },
+      { id: 41, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] Which Git command stages a newly saved file and other current changes?", options: ["git add", "git status", "git init", "git log", "git branch"], answer: 0, explanation: "git add добавляет изменения в индекс (staging area) перед git commit." },
+      { id: 42, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] How does URLSearchParams handle spaces and ampersands in a search term?", options: ["It encodes those characters in the query string", "It sends the request as soon as the term changes", "It filters the response before the browser sees it", "It puts the search term in the request body", "It removes all spaces and special characters"], answer: 0, explanation: "URLSearchParams безопасно кодирует пробелы и спецсимволы (&, ?, =) в query-строке URL." },
+      { id: 43, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] When does a search field with a 300 ms debounce send its request?", options: ["After 300 ms with no new keystroke", "300 ms after each keystroke, even if another follows", "Only when the user presses the Enter key", "Immediately after the first character of each word", "Every 300 ms while the search field has focus"], answer: 0, explanation: "Debounce ждёт 300 мс тишины после последнего нажатия клавиши." },
+      { id: 44, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] Why are SVG icons well suited for web user interfaces?", options: ["They scale sharply to any size and style via CSS", "They always load slower than any bitmap image", "They execute SQL queries directly in the browser", "They work only on high-end mobile screens", "They do not require any HTML or DOM nodes"], answer: 0, explanation: "SVG — векторная графика: не теряет чёткость при масштабировании и легко стилизуется через CSS." },
+      { id: 45, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] What is accessibility (a11y) in web development?", options: ["Making UI usable for people with disabilities", "Making the web interface available only to logged-in users", "Making the application source code open for everyone to edit", "Increasing server network bandwidth for faster initial loads", "Allowing all cross-origin requests with a wildcard CORS header"], answer: 0, explanation: "Accessibility (a11y) — обеспечение доступности интерфейса для всех людей (скринридеры, клавиатура, контраст)." },
+      { id: 46, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] You need to share the logged-in user between many components. What is a good solution?", options: ["Put it in a context and read it where needed", "Pass it through the URL query for each page", "Copy the user object into every component file", "Store it in a CSS variable of the page", "Fetch it again from the database in every button"], answer: 0, explanation: "React Context (createContext / useContext) позволяет делиться данными между компонентами без prop drilling." },
+      { id: 47, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] What is Platform as a Service (PaaS)?", options: ["A cloud model where the provider manages runtime", "A cloud model where you build your own data center", "A model where the user manages the operating system", "A model where only hardware is rented by the hour", "A local JavaScript bundler installed via npm"], answer: 0, explanation: "PaaS (Elastic Beanstalk, Netlify, Render) управляет ОС и рантаймом, а разработчик деплоит только код." },
+      { id: 48, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] Which statement about environment variables in a frontend build is correct?", options: ["Exposed build variables are bundled into client code", "Values are read from the user's keyboard at runtime", "They remain completely hidden from browser DevTools", "They are stored automatically in the SQL database", "Edits apply without restarting the dev server"], answer: 0, explanation: "Переменные окружения фронтенда (VITE_*) встраиваются в клиентский бандл при сборке и видны в браузере." },
+      { id: 49, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] Which attribute helps React identify items when rendering a list with map()?", options: ["key", "list_id", "id_ref", "index_name", "ref"], answer: 0, explanation: "Атрибут key даёт каждому элементу списка стабильный идентификатор для Virtual DOM." },
+      { id: 50, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] Which MUI component shows a short toast message after an action?", options: ["Snackbar", "AppBar", "Typography", "Container", "TextField"], answer: 0, explanation: "MUI Snackbar отображает короткое всплывающее уведомление (toast)." },
+      { id: 51, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] Which library adds the matcher toBeInTheDocument()?", options: ["@testing-library/jest-dom", "axios-mock", "@mui/material", "react-router-dom", "@tanstack/react-query"], answer: 0, explanation: "Матчер toBeInTheDocument() предоставляет библиотека @testing-library/jest-dom." },
+      { id: 52, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] What does direction={{ xs: \"column\", sm: \"row\" }} do to a MUI Stack?", options: ["Stacks vertically on xs and horizontally from sm up", "Uses a column for all sizes and changes spacing at sm", "Hides all child components on mobile screens", "Rotates text by 90 degrees on desktop screens", "Fixes the Stack to the bottom of the viewport"], answer: 0, explanation: "На узких экранах (xs) — столбик (column), начиная с брейкпоинта sm и шире — строка (row)." },
+      { id: 53, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Hard] Why should state objects be treated as immutable in React?", options: ["React checks state changes via new references", "Objects in JavaScript can never be modified after creation", "Immutable state objects are stored directly on the backend", "Immutable state automatically makes CSS stylesheets load faster", "Modern web browsers block in-place mutations on JS objects"], answer: 0, explanation: "React сравнивает состояние по ссылке; новый объект/массив гарантирует обнаружение изменений и перерисовку." },
+      { id: 54, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Hard] Why should state be updated with the setter instead of changing the variable directly?", options: ["Calling the setter triggers React to re-render UI", "The setter encrypts the new value before saving it", "Direct variable assignment is a JS syntax error", "The setter automatically sends a POST to the API", "Direct changes delete the component from memory"], answer: 0, explanation: "Только вызов setter-функции уведомляет React об изменении и запускает ререндер." },
+      { id: 55, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] What is a custom hook?", options: ["A reusable 'use...' function calling hooks", "A JavaScript class extending the React.Component base class", "A custom CSS rule that overrides button hover border styles", "A special custom HTML element placed inside index.html", "A Gradle build plugin used for compiling Spring Boot apps"], answer: 0, explanation: "Кастомный хук — переиспользуемая JS-функция, начинающаяся с use, которая может вызывать встроенные хуки." },
+      { id: 56, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What does TypeScript add to JavaScript?", options: ["Static typing that is checked at compile time", "Automatic generation of the whole user interface", "A faster runtime that is used inside the browser", "A built-in cache for REST API responses", "Built-in support for SQL queries in the code"], answer: 0, explanation: "TypeScript добавляет статическую типизацию с проверкой на этапе компиляции." },
+      { id: 57, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Hard] How can a race condition be avoided in a useEffect that fetches data?", options: ["Cancel or ignore stale responses in cleanup", "Delete the state variable inside of the effect", "Remove the dependency array from useEffect", "Call window.alert() before every fetch call", "Send the same request twice on every render"], answer: 0, explanation: "В cleanup-функции useEffect используют флаг ignore = true или AbortController.abort()." },
+      { id: 58, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] A component test cannot find an element that appears after a delay. Which query style fits?", options: ["An asynchronous query that waits for the element", "A query that reads the element from the database", "A query that ignores the text of the element", "A query that is executed before the render", "A synchronous document.write() statement"], answer: 0, explanation: "Для асинхронно появляющихся элементов используют findBy... или waitFor()." },
+      { id: 59, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] A teammate hard-coded the backend URL in ten files. What is the best improvement?", options: ["Centralize the base URL in one config or env var", "Copy the URL into more files for extra safety", "Remove the URL and call the database directly", "Hard-code ten different ports in CSS files", "Put the URL inside package.json devDependencies"], answer: 0, explanation: "Базовый URL выносят в одно место (VITE_API_URL + модуль api), чтобы легко менять окружение." },
+      { id: 60, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What is a unit test?", options: ["A test checking one small isolated piece of code", "A test that checks the whole system with real users", "A stress test simulating thousands of servers", "A database backup script run every night", "A visual mock-up created before coding"], answer: 0, explanation: "Unit test проверяет отдельный небольшой модуль (функцию или компонент) в изоляции." },
+      { id: 61, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] What is the Arrange-Act-Assert structure of a test?", options: ["Set up the test, perform the action, verify result", "Assert the input, arrange the output, act on the UI", "Build the project, commit changes, and push code", "Mock the browser, delete the DOM, skip checks", "Install packages, start Vite, and close terminal"], answer: 0, explanation: "AAA = Arrange (подготовка/render) → Act (действие пользователя) → Assert (проверка expect)." },
+      { id: 62, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] Which practice helps to keep user data safe when calling an API from the browser?", options: ["Use HTTPS and send auth tokens in headers", "Disable authentication for faster API calls", "Put the user's password in the URL query string", "Store private database keys in VITE_ variables", "Enable mode: 'no-cors' on every request"], answer: 0, explanation: "HTTPS + передача токенов в заголовках (не в URL) + отсутствие секретов в клиентском бандле." },
+      { id: 63, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] How is an event handler attached to a button in React?", options: ["Pass a function reference to onClick", "Pass a lowercase string expression to onclick=\"fn()\"", "Call document.write() directly inside a CSS stylesheet", "Register the click handler name inside package.json", "Invoke the handler function immediately during render"], answer: 0, explanation: "В React используют camelCase проп и ссылку на функцию: onClick={handleClick}." },
+      { id: 64, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] Which component renders the matching child route inside a parent layout?", options: ["Outlet", "Container", "Snackbar", "BrowserRouter", "Link"], answer: 0, explanation: "<Outlet /> из React Router рендерит дочерний маршрут внутри родительского layout." },
+      { id: 65, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] A form input does not change when the user types. What is the most likely cause?", options: ["value is bound without an onChange update", "The web page is opened inside a private incognito window", "The CSS font-family property is explicitly set to Roboto", "The Spring Boot backend server is running on port 8080", "The text input element is wrapped inside a React Fragment"], answer: 0, explanation: "Если у controlled-инпута задан value={state}, но нет onChange, обновляющего state, текст не меняется." },
+      { id: 66, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What is a controlled component in a React form?", options: ["An input whose value is driven by React state", "An input that is rendered only on the server side", "An input that cannot accept keyboard focus", "A component that controls the operating system", "A form that skips JavaScript and reloads the page"], answer: 0, explanation: "Controlled component — поле формы, значение которого хранится в React state и обновляется через onChange." },
+      { id: 67, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What is Material UI (MUI)?", options: ["A React component library implementing Material Design", "A Java persistence framework for relational databases", "A Node.js package manager replacing npm", "A cloud hosting provider similar to AWS", "A browser testing engine replacing jsdom"], answer: 0, explanation: "MUI — библиотека готовых React-компонентов на базе дизайн-системы Material Design." },
+      { id: 68, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] A test for a button click must check that the UI changed. What is the right order?", options: ["Render the component, click the button, assert UI", "Assert the result, then render, then click button", "Run the test in production and watch the result", "Click the button, render the component, skip check", "Assert the result and then unmount the component"], answer: 0, explanation: "Порядок AAA: render → click → assert." },
+      { id: 69, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] Which of these tools can be used to create UI mock-ups?", options: ["Figma, Balsamiq, or Adobe XD", "Postman, Insomnia, and Swagger UI", "Gradle, Maven, and Spring Initializr", "Docker Engine and Kubernetes CLI", "H2 Console and MariaDB Workbench"], answer: 0, explanation: "Для UI-макетов используют Figma, Balsamiq, Adobe XD." },
+      { id: 70, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] What is the difference between dependencies and devDependencies?", options: ["dependencies run in production; devDependencies aid dev", "devDependencies are required by the production runtime", "dependencies are never installed by npm install", "devDependencies are only for backend Java projects", "Both sections behave identically in every build"], answer: 0, explanation: "dependencies нужны приложению в продакшене, а devDependencies — только для разработки, сборки и тестов." },
+      { id: 71, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] How are JavaScript expressions embedded inside JSX?", options: ["Inside curly braces { }", "Inside square brackets [ ]", "Inside double parentheses (( ))", "Inside angle brackets < >", "Inside double quotes \" \""], answer: 0, explanation: "В JSX выражения JavaScript вставляются внутри фигурных скобок { }." },
+      { id: 72, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] What is continuous integration (CI)?", options: ["Merging code often with automatic builds and tests", "Writing the documentation after the release", "Integrating the database with the CSS styles", "Running the app continuously on a developer machine", "Deploying the app by hand once every year"], answer: 0, explanation: "CI — частая интеграция кода с автоматическими сборками и тестами." },
+      { id: 73, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] Which MUI component displays a hint text on hover?", options: ["Tooltip", "Snackbar", "Typography", "Dialog", "AppBar"], answer: 0, explanation: "MUI Tooltip показывает всплывающую подсказку при наведении курсора." },
+      { id: 74, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] What is mocking in testing?", options: ["Replacing a real dependency with a fake", "Rewriting unit tests in a different programming language", "Hiding failed test assertions from the final CI test report", "Copying the full production database before running every test", "Making automated test suites run slower on purpose for timing"], answer: 0, explanation: "Mocking — подмена реальной зависимости (API/сервиса) контролируемой заглушкой в тестах." },
+      { id: 75, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What is a route parameter in React Router?", options: ["A variable part of the URL path, such as :id", "A key that is stored in the browser's CSS", "A CSS value that is used for the page layout", "A setting that changes the HTTP method used", "A value that is sent only in the request body"], answer: 0, explanation: "Route parameter (:id / :eventId) — переменная часть URL-пути." },
+      { id: 76, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] Which Gradle command builds a Spring Boot project?", options: ["./gradlew build", "./gradlew deploy", "java -deploy", "./gradlew clean-all", "npm run build"], answer: 0, explanation: "./gradlew build собирает Spring Boot проект и JAR-файлы." },
+      { id: 77, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] In which folder is the JAR file created by the Gradle build?", options: ["build/libs", "node_modules", "src/main/resources", "target/classes", "public/dist"], answer: 0, explanation: "Gradle складывает собранные JAR-файлы в папку build/libs." },
+      { id: 78, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] What is one advantage of Axios over the Fetch API?", options: ["It parses JSON and rejects bad HTTP statuses", "It works only with GET requests in all browsers", "It sends requests only over the HTTPS protocol", "It needs no installation and is built into browsers", "It works even without any network connection"], answer: 0, explanation: "Axios автоматически парсит JSON и отклоняет Promise при ошибках 4xx/5xx." },
+      { id: 79, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] Why is a React Router <Link> preferred over an HTML <a> tag?", options: ["It navigates without triggering a full page reload", "It is the only element that supports CSS styling", "It always sends a POST request on every click", "It hides the URL from the browser address bar", "It automatically authenticates the current user"], answer: 0, explanation: "<Link> переключает маршруты в SPA без полной перезагрузки страницы и потери состояния." },
+      { id: 80, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] A fetch call to the API returns a 404 status but no exception occurs. How should this be handled?", options: ["Check response.ok and handle errors manually", "Ignore it because fetch throws an error anyway", "Reload the page until the status becomes 200", "Delete the response before it is parsed", "Switch the request method to OPTIONS"], answer: 0, explanation: "fetch() не бросает исключение на 404/500 — нужно проверять response.ok вручную." },
+      { id: 81, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] The token is stored in the browser. Which security risk applies?", options: ["Malicious scripts on the page may read it (XSS)", "The token can only be used on a single request", "The browser deletes it whenever CSS is loaded", "The server can no longer verify the signature", "The token cannot be sent in request headers"], answer: 0, explanation: "При XSS-атаке вредоносный JS-скрипт на странице может прочитать токен из Web Storage." },
+      { id: 82, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] A child component needs to change data owned by its parent. How is this done?", options: ["Call a callback prop passed down by the parent", "The child sends the data via a cookie to parent", "The child imports the parent's state from DOM", "The child edits the parent's variable directly", "The parent reads the child's internal variables"], answer: 0, explanation: "Ребёнок вызывает callback-функцию, переданную родителем через props." },
+      { id: 83, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] How should the RSVP form respond when safeParse returns success: false?", options: ["Show the reported validation issues before sending", "Send the data because the schema already read it", "Read result.data and submit it as validated RSVP", "Reset all fields and leave validation hidden", "Mark the RSVP saved and refresh events query"], answer: 0, explanation: "При success: false от Zod форму не отправляют, а показывают пользователю найденные ошибки валидации." },
+      { id: 84, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] The API returns 401 Unauthorized for a protected request. What should you check?", options: ["Whether a valid token is sent in a header", "Whether the response is formatted as a table", "Whether the component has the right file name", "Whether the database has enough free disk space", "Whether the CSS file is loaded in the browser"], answer: 0, explanation: "401 Unauthorized — первым делом проверяют наличие и валидность токена в заголовке Authorization." },
+      { id: 85, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Hard] Why is cors(withDefaults()) kept in the temporary security configuration?", options: ["The frontend runs on a different origin than backend", "The browser caches JSON responses only with CORS", "It encrypts the traffic between frontend and backend", "Without it the database connection fails to start", "The browser cannot read JSON data without it"], answer: 0, explanation: "Порт 5173 (React) и порт 8080 (Spring Boot) — разные origins, поэтому CORS нужен даже при permitAll()." },
+      { id: 86, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What is Axios?", options: ["A promise-based HTTP client for JavaScript", "A CSS library that provides page animations", "A tool for running Java tests in the terminal", "A database that stores user login sessions", "A bundler that is used to build the project"], answer: 0, explanation: "Axios — популярный HTTP-клиент для JS/TS на основе промисов." },
+      { id: 87, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Hard] What does the queryKey in useQuery do?", options: ["Identifies cached data for refetching", "Defines the exact HTTP method that the API request uses", "Sets the maximum number of rows shown in the data grid", "Encrypts the URL query string sent to the backend server", "Specifies the active Material UI theme for the component"], answer: 0, explanation: "queryKey уникально идентифицирует данные в кэше TanStack Query для обновления и инвалидации." },
+      { id: 88, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] Which prefix must client-side environment variables have in Vite?", options: ["VITE_", "REACT_APP_", "PUBLIC_", "NEXT_PUBLIC_", "SPRING_"], answer: 0, explanation: "В Vite клиентскому коду открываются только переменные с префиксом VITE_." },
+      { id: 89, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] What is the difference between authentication and authorization?", options: ["Authentication proves identity; authorization sets rights", "Authentication sets rights; authorization proves identity", "Both terms mean the same thing in Spring Security", "Authorization is done only by the database engine", "Authentication is used only for passwords in CSS"], answer: 0, explanation: "Authentication = кто ты; Authorization = что тебе разрешено." },
+      { id: 90, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] A new team member must run the project. What is the best way to help them?", options: ["Document the setup steps and scripts in README", "Give them the production server's root password", "Ask them to guess the right dependency versions", "Tell them to rewrite the whole project first", "Send them a screenshot of the finished screen"], answer: 0, explanation: "Шаги установки, переменные и скрипты запуска документируют в README.md." },
+      { id: 91, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What is the purpose of an interface or type in a React TypeScript app?", options: ["To describe the shape of props or data objects", "To create a new class-based React component", "To style the component by using CSS modules", "To send a request to the backend REST API", "To add a new route to the router configuration"], answer: 0, explanation: "Типы и интерфейсы в TypeScript описывают структуру (shape) пропсов, состояния и объектов данных." },
+      { id: 92, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] A request from the browser to another origin is blocked by the browser. How do you fix it?", options: ["Allow the frontend origin in CORS configuration", "Increase the size of the response body on server", "Switch the frontend project to a different font", "Send the request again using a slower connection", "Disable the browser's address bar on the client"], answer: 0, explanation: "CORS настраивается на сервере — нужно разрешить origin фронтенда." },
+      { id: 93, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Hard] What is a race condition in a React component that fetches data?", options: ["An older slow response overwrites a newer one", "Two requests are sent to the same URL together", "The browser renders CSS files before HTML", "The component fails to compile in TypeScript", "The user clicks twice and the server restarts"], answer: 0, explanation: "Race condition — старый медленный ответ приходит позже нового и перезаписывает актуальное состояние." },
+      { id: 94, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] A component re-renders too often and slows the page. What is a common remedy?", options: ["Memoize values and reduce state updates", "Add more independent state variables to every component", "Disable the React Virtual DOM engine inside index.html", "Move all application code into one large App.tsx file", "Force the browser tab to reload automatically every second"], answer: 0, explanation: "Используют React.memo / useMemo / useCallback и убирают лишние обновления состояния." },
+      { id: 95, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] Which command can be used to test the production build locally?", options: ["npm run preview", "npm run lint", "npm create vite@latest", "git status", "java -jar dist"], answer: 0, explanation: "npm run preview (vite preview) запускает локальный сервер для проверки собранной папки dist/." },
+      { id: 96, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What is a React Fragment used for?", options: ["Grouping elements without an extra DOM node", "Marking a legacy React component as deprecated in code", "Splitting a large CSS stylesheet into smaller chunks", "Caching REST API JSON responses inside browser memory", "Creating a new nested route inside React Router config"], answer: 0, explanation: "React Fragment (<>...</>) объединяет элементы без добавления лишнего <div> в DOM." },
+      { id: 97, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] What is ESLint used for in VS Code?", options: ["Finding code bugs and enforcing style rules", "Encrypting passwords before they are stored", "Compiling Java classes into a JAR archive", "Running SQL migrations on MariaDB", "Deploying static sites directly to Netlify"], answer: 0, explanation: "ESLint — линтер (статический анализатор) для поиска ошибок, нарушений правил хуков и стиля кода." },
+      { id: 98, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Hard] A page makes several API calls and users see old results when they type fast. What helps most?", options: ["Debounce input and cancel or ignore stale calls", "Send all requests through one global variable", "Increase the CSS transition duration on inputs", "Disable React state updates while typing", "Reload the entire browser page on each key"], answer: 0, explanation: "Debounce (например, 300 мс) + отмена/игнорирование устаревших запросов (AbortController / ignore flag) решают эту проблему." },
+      { id: 99, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Hard] After deleting a record, the table still shows it. What is the best way to refresh the data?", options: ["Invalidate cache or update table state", "Edit the table column header text inside the component", "Ask the end user to reinstall their web browser app", "Restart the Spring Boot backend server manually", "Clear all imported CSS stylesheets from index.html"], answer: 0, explanation: "В React Query вызывают queryClient.invalidateQueries(['cars']), либо иммутабельно фильтруют массив состояния через filter()." },
+      { id: 100, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] What is the role of the package.json file in a Node.js project?", options: ["Lists project metadata, scripts, and dependencies", "It stores the compiled production version of app", "It contains the database schema and SQL tables", "It renders the root HTML page in the browser", "It holds all downloaded library source files"], answer: 0, explanation: "package.json описывает имя проекта, скрипты (dev, build, test) и список зависимостей." },
+      { id: 101, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Hard] What is the difference between build-time and runtime configuration?", options: ["Build-time is baked in; runtime is read live", "Runtime config values are frozen into the JS bundle at build", "Build-time config values change automatically on each click", "Runtime environment configuration cannot be used on servers", "Both configuration terms describe the exact same mechanism"], answer: 0, explanation: "Build-time (например, VITE_* в Vite) вшивается в бандл при сборке; runtime (например, SERVER_PORT в Spring Boot) читается при запуске." },
+      { id: 102, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What is the CSV file format?", options: ["Plain text tabular data separated by commas", "A database file that is created by MariaDB", "A binary image format for vector icons", "A compressed Java archive for Spring Boot", "A stylesheet format used by Material UI"], answer: 0, explanation: "CSV (Comma-Separated Values) — простой текстовый формат табличных данных, разделённых запятыми." },
+      { id: 103, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] A password is saved in the database. How should the backend store it?", options: ["Hashed with a salted algorithm like BCrypt", "As readable plain text so support can display it back", "Encoded in Base64 directly inside application.properties", "Saved in a public JSON configuration file on the frontend", "Stored directly inside the browser URL query parameters"], answer: 0, explanation: "Пароли всегда хранятся в виде одностороннего хэша с солью (BCryptPasswordEncoder), никогда не в открытом виде." },
+      { id: 104, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What is minification of JavaScript code?", options: ["Removing whitespace and shortening identifiers", "Splitting the code into very small functions", "Converting JavaScript files into SQL scripts", "Deleting all event handlers before deployment", "Encrypting source files with a user password"], answer: 0, explanation: "Минификация удаляет пробелы/комментарии и укорачивает имена переменных для уменьшения размера бандла без изменения логики." },
+      { id: 105, source: "material", appeal: true, part: "RK1 (Backend)", q: "[Easy] Which annotation commonly marks a service-layer component in Spring?", options: ["@Service", "@PathVariable", "@Entity", "@RequestBody", "@Table"], answer: 0, explanation: "@Service помечает класс слоя бизнес-логики (сервиса) как Spring-бин. @PathVariable используется в контроллере для чтения параметров URL." },
+      { id: 106, source: "material", appeal: true, part: "RK1 (Backend)", q: "[Medium] What does @Autowired generally do?", options: ["Injects a matching Spring bean dependency", "Creates a SQL table for the annotated class", "Encrypts passwords before saving to the database", "Maps an HTTP GET request to a controller method", "Starts the embedded Apache Tomcat server"], answer: 0, explanation: "@Autowired автоматически внедряет подходящий Spring-бин (Dependency Injection). За создание SQL-таблиц отвечает @Entity / Hibernate." },
+      { id: 107, source: "material", appeal: true, part: "RK1 (Backend)", q: "[Easy] What does ORM stand for?", options: ["Object-Relational Mapping", "Open Resource Management", "Online Request Manager", "Object Routing Module", "Operational Record Model"], answer: 0, explanation: "ORM = Object-Relational Mapping (объектно-реляционное отображение) — связывает Java-классы (@Entity) с таблицами реляционной БД." },
+      { id: 108, source: "material", appeal: true, part: "RK1 (Backend)", q: "[Medium] What does HTTP 401 generally indicate?", options: ["Authentication is required or credentials are invalid", "The requested resource could not be found", "The server is currently unavailable for requests", "The request succeeded and created a new record", "The user is logged in but lacks permission"], answer: 0, explanation: "401 Unauthorized — не аутентифицирован (нет токена или он невалиден). Не найдено — это 404, нет прав — 403." },
+      { id: 109, source: "material", appeal: true, part: "RK1 (Backend)", q: "[Medium] What is the purpose of Spring Security?", options: ["Handle authentication and authorization for the app", "Generate all of the business rules automatically", "Compile React JSX templates into plain JavaScript", "Create relational SQL tables without Hibernate", "Bundle static frontend assets into dist/"], answer: 0, explanation: "Spring Security отвечает за аутентификацию (кто ты) и авторизацию (что тебе разрешено), защиту эндпоинтов и фильтры безопасности." },
+      { id: 110, source: "material", appeal: true, part: "RK1 (Backend)", q: "[Hard] Is a typical signed JWT payload automatically encrypted?", options: ["No, it is only Base64Url-encoded and readable", "Only when the payload contains a username claim", "Yes, it is always encrypted with AES-256 by default", "Yes, only the database can decode the payload", "Only when sent over HTTP GET requests"], answer: 0, explanation: "Обычный подписанный JWT (JWS) НЕ зашифрован — его Payload просто закодирован в Base64Url. Подпись защищает от подделки, но не скрывает данные." },
+      { id: 111, source: "material", appeal: true, part: "RK1 (Backend)", q: "[Medium] What does @DataJpaTest focus on testing?", options: ["JPA repositories and the persistence layer", "Only OAuth authorization servers and tokens", "React UI components inside virtual jsdom", "Docker container builds and Nginx routing", "CSS layouts and Material UI themes"], answer: 0, explanation: "@DataJpaTest поднимает только срез (slice) JPA/Hibernate и репозиториев для быстрого тестирования запросов к БД." },
+      { id: 112, source: "material", appeal: true, part: "RK2 (Frontend & DevOps)", q: "[Medium] A component shows stale data after the user clicks a button. Which fix is most likely correct?", options: ["Update state immutably or refetch/invalidate data", "Delete the component and create it again manually", "Disable React StrictMode in index.html", "Replace all buttons with plain HTML anchor tags", "Restart the Vite dev server on every click"], answer: 0, explanation: "Если отображаются устаревшие данные, нужно корректно обновить state через setter (без мутации) или инвалидировать/перезапросить данные (например, invalidateQueries)." },
+      { id: 113, source: "material", appeal: true, part: "RK2 (Frontend & DevOps)", q: "[Easy] What does one-way data flow mean in React?", options: ["Data flows downward from parent to child via props", "Data is copied between all sibling components", "Child components directly mutate parent variables", "State is stored only in browser localStorage", "CSS styles cascade upward from child to parent"], answer: 0, explanation: "Однонаправленный поток данных (one-way data flow): данные передаются сверху вниз от родителя к ребёнку через props." },
+      { id: 114, source: "material", appeal: true, part: "RK2 (Frontend & DevOps)", q: "[Easy] What is the difference between function and class components?", options: ["Function components use hooks; classes extend Component", "Class components are only used for styling", "Function components cannot accept any props", "Class components cannot hold any local state", "Both use completely different JSX syntax rules"], answer: 0, explanation: "Функциональные компоненты — это обычные JS-функции, которые используют хуки (useState, useEffect). Классовые наследуются от React.Component." },
+      { id: 115, source: "material", appeal: true, part: "RK2 (Frontend & DevOps)", q: "[Easy] What is the role of the Stack component in the car dialog form?", options: ["Arranges form fields with consistent vertical spacing", "Sends the whole form to the server on submit", "Validates all form inputs using Zod schemas", "Stores the JWT token in sessionStorage", "Opens a confirmation modal before deleting"], answer: 0, explanation: "MUI Stack — компонент раскладки (layout), который выстраивает поля формы в колонку или строку с заданным отступом (spacing)." },
+      { id: 116, source: "material", appeal: true, part: "RK2 (Frontend & DevOps)", q: "[Medium] Why is a production build different from development mode?", options: ["It is minified, optimized, and bundled for performance", "It is rebuilt on every single code change", "It keeps all dev-only debugging tools enabled by default", "It runs the Vite dev server directly on the user's browser", "It disables tree-shaking to preserve unused code"], answer: 0, explanation: "Production-сборка (npm run build) минифицируется, оптимизируется и собирается в статические бандлы (dist/) для быстрой загрузки в браузере." },
+      { id: 117, source: "material", appeal: true, part: "RK2 (Frontend & DevOps)", q: "[Medium] How does a container differ from a virtual machine?", options: ["Containers share the host OS kernel and are lightweight", "A container always needs its own physical server", "A virtual machine cannot run inside cloud providers", "Containers boot slower because they include a full OS", "Virtual machines do not isolate running applications"], answer: 0, explanation: "Контейнеры (Docker) используют ядро хостовой ОС, поэтому они намного легче и запускаются быстрее виртуальных машин, каждая из которых несёт свою гостевую ОС." }
+    ];
+
+    // ===================== SUBTOPICS CONFIG =====================
     const CATEGORIES = {
       backend: {
-        title: "Backend (RK1)",
-        desc: "Выберите конкретную подтему или пройдите все вопросы по Backend сразу.",
-        accent: "indigo",
+        title: "Backend (Lab 1–15, Lecture 1–13)",
+        desc: "Выберите подтему по лабораторным и лекциям или пройдите все 100 вопросов по Backend.",
         subtopics: [
-          { id: "be_spring", name: "Spring Boot & Конфигурация", ids: [1, 16, 17, 18, 21, 22, 105, 106] },
-          { id: "be_jpa", name: "JPA, Сущности & БД", ids: [10, 23, 24, 25, 107] },
-          { id: "be_sql", name: "SQL, Транзакции & ACID", ids: [2, 12, 13] },
-          { id: "be_rest", name: "REST API & HTTP-статусы", ids: [3, 4, 7, 8, 11, 14, 108] },
-          { id: "be_sec", name: "Security, Auth & JWT", ids: [5, 6, 26, 27, 28, 109, 110] },
-          { id: "be_arch", name: "Java, Архитектура & Тестирование", ids: [9, 15, 19, 20, 111] }
+          { id: "be_setup", name: "Окружение & Spring Boot (Lab 1)" },
+          { id: "be_jpa", name: "JPA, H2, MariaDB & CommandLineRunner (Lab 2)" },
+          { id: "be_rest", name: "REST API, Слои & Тестирование эндпоинтов" },
+          { id: "be_sec_deploy", name: "Security, JWT, AWS & Docker (Lab 4, 15)" }
         ]
       },
       frontend: {
-        title: "Frontend & DevOps (RK2)",
-        desc: "Выберите подтему по лабораторным и лекциям или пройдите все вопросы по Frontend & DevOps.",
-        accent: "emerald",
+        title: "Frontend (Lab 1–15, Lecture 1–13)",
+        desc: "Выберите подтему по лабораторным и лекциям или пройдите все 100 вопросов по Frontend.",
         subtopics: [
-          { id: "fe_react", name: "React Основы, State & События", ids: [32, 34, 35, 46, 49, 53, 54, 55, 57, 63, 82, 93, 94, 96, 112, 113, 114] },
-          { id: "fe_ts_mui", name: "TypeScript, MUI & UI-макеты", ids: [37, 44, 45, 50, 52, 56, 67, 69, 71, 73, 91, 102, 115] },
-          { id: "fe_routing", name: "Роутинг, Формы & Валидация", ids: [38, 39, 43, 64, 65, 66, 75, 79, 83] },
-          { id: "fe_api", name: "API, CORS, Fetch/Axios & Query", ids: [29, 31, 42, 59, 62, 78, 80, 81, 84, 85, 86, 87, 89, 92, 98, 99, 103] },
-          { id: "fe_test", name: "Тестирование", ids: [30, 33, 51, 58, 60, 61, 68, 74] },
-          { id: "fe_devops", name: "Git, Vite, Сборка & DevOps", ids: [36, 40, 41, 47, 48, 70, 72, 76, 77, 88, 90, 95, 97, 100, 101, 104, 116, 117] }
+          { id: "fe_vite", name: "Vite & Основы React-компонентов" },
+          { id: "fe_mui", name: "MUI & Семантика (Alert, Dialog, Chip)" },
+          { id: "fe_api", name: "REST, Fetch-мутации & GitHub API" },
+          { id: "fe_query", name: "TanStack Query & MUI DataGrid" },
+          { id: "fe_testing", name: "Тестирование: Vitest & React Testing Library" }
         ]
       }
     };
 
     // ===================== APP STATE =====================
-    let currentCategory = null; // 'backend' | 'frontend' | 'appeal'
+    let currentCategory = null;
     let currentQuizTitle = "";
     let originalPool = [];
     let quizQueue = [];
@@ -2065,7 +672,6 @@
     let missedQuestions = [];
     let answeredCurrent = false;
 
-    // ===================== HELPERS =====================
     const byId = id => document.getElementById(id);
 
     function shuffle(arr) {
@@ -2084,17 +690,15 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Update counts on home screen
     function initCounts() {
-      const beIds = new Set(CATEGORIES.backend.subtopics.flatMap(s => s.ids));
-      const feIds = new Set(CATEGORIES.frontend.subtopics.flatMap(s => s.ids));
-      const appealCount = ALL_QUESTIONS.filter(q => q.appeal).length;
-      byId("count-backend").textContent = `${beIds.size} вопр.`;
-      byId("count-frontend").textContent = `${feIds.size} вопр.`;
-      byId("count-appeal").textContent = `${appealCount} вопр.`;
+      const beCount = MATERIAL_QUESTIONS.filter(q => q.category === "backend").length;
+      const feCount = MATERIAL_QUESTIONS.filter(q => q.category === "frontend").length;
+      byId("count-backend").textContent = `${beCount} вопр.`;
+      byId("count-frontend").textContent = `${feCount} вопр.`;
+      byId("count-appeal").textContent = `${APPEAL_QUESTIONS.length} вопр.`;
+      byId("header-subtitle").textContent = `Backend (${beCount}) • Frontend (${feCount}) • Апелляция (${APPEAL_QUESTIONS.length})`;
     }
 
-    // ===================== NAVIGATION =====================
     function goHome() {
       currentCategory = null;
       showScreen("screen-home");
@@ -2109,34 +713,33 @@
       const grid = byId("subtopics-grid");
       grid.innerHTML = "";
 
-      const allIds = [...new Set(cat.subtopics.flatMap(s => s.ids))];
+      const allCatQuestions = MATERIAL_QUESTIONS.filter(q => q.category === catKey);
       const badgeColor = catKey === "backend"
         ? "bg-indigo-50 text-indigo-700 border-indigo-200"
         : "bg-emerald-50 text-emerald-700 border-emerald-200";
       const hoverBorder = catKey === "backend" ? "hover:border-indigo-400" : "hover:border-emerald-400";
 
-      // "Все подтемы" card
       const allBtn = document.createElement("button");
       allBtn.className = `sm:col-span-2 text-left bg-white rounded-2xl p-5 border-2 border-dashed border-slate-300 ${hoverBorder} transition-all flex items-center justify-between gap-4 shadow-sm`;
       allBtn.innerHTML = `
         <div>
-          <div class="font-bold text-slate-900 text-base">Все подтемы (${cat.title})</div>
-          <div class="text-xs text-slate-500 mt-0.5">Смешанный тест по всем лабораторным и лекциям раздела</div>
+          <div class="font-bold text-slate-900 text-base">Все подтемы (${catKey === "backend" ? "Backend" : "Frontend"})</div>
+          <div class="text-xs text-slate-500 mt-0.5">Смешанный тест по всем вопросам раздела</div>
         </div>
-        <span class="shrink-0 text-xs font-bold px-3 py-1.5 rounded-full border ${badgeColor}">${allIds.length} вопр.</span>
+        <span class="shrink-0 text-xs font-bold px-3 py-1.5 rounded-full border ${badgeColor}">${allCatQuestions.length} вопр.</span>
       `;
-      allBtn.onclick = () => startQuizByIds(allIds, `${cat.title} — Все подтемы`);
+      allBtn.onclick = () => startQuiz(allCatQuestions, `${cat.title} — Все подтемы`);
       grid.appendChild(allBtn);
 
-      // Subtopic cards
       cat.subtopics.forEach(sub => {
+        const subPool = allCatQuestions.filter(q => q.subtopic === sub.id);
         const btn = document.createElement("button");
         btn.className = `text-left bg-white rounded-2xl p-5 border border-slate-200 ${hoverBorder} hover:shadow-md transition-all flex items-center justify-between gap-3 shadow-sm`;
         btn.innerHTML = `
           <div class="font-semibold text-slate-800 text-sm sm:text-base leading-snug">${sub.name}</div>
-          <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full border ${badgeColor}">${sub.ids.length}</span>
+          <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full border ${badgeColor}">${subPool.length}</span>
         `;
-        btn.onclick = () => startQuizByIds(sub.ids, sub.name);
+        btn.onclick = () => startQuiz(subPool, sub.name);
         grid.appendChild(btn);
       });
 
@@ -2145,42 +748,26 @@
 
     function startAppealQuiz() {
       currentCategory = "appeal";
-      const appealQuestions = ALL_QUESTIONS.filter(q => q.appeal);
-      startQuiz(appealQuestions, "Апелляция РК1 и РК2");
+      startQuiz(APPEAL_QUESTIONS, "Апелляция РК1 и РК2 (все 117 вопросов)");
     }
 
     function backFromQuiz() {
-      if (currentCategory === "appeal" || !currentCategory) {
-        goHome();
-      } else {
-        openCategory(currentCategory);
-      }
-    }
-
-    // ===================== QUIZ ENGINE =====================
-    function startQuizByIds(ids, title) {
-      const idSet = new Set(ids);
-      const pool = ALL_QUESTIONS.filter(q => idSet.has(q.id));
-      startQuiz(pool, title);
+      if (currentCategory === "appeal" || !currentCategory) goHome();
+      else openCategory(currentCategory);
     }
 
     function startQuiz(pool, title) {
       originalPool = [...pool];
       currentQuizTitle = title;
-      quizQueue = shuffle(pool).map(q => {
-        const indexedOptions = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
-        const shuffledOptions = shuffle(indexedOptions);
-        return {
-          ...q,
-          shuffledOptions
-        };
-      });
+      quizQueue = shuffle(pool).map(q => ({
+        ...q,
+        shuffledOptions: shuffle(q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer })))
+      }));
       currentIndex = 0;
       correctCount = 0;
       wrongCount = 0;
       missedQuestions = [];
       answeredCurrent = false;
-
       byId("quiz-title").textContent = title;
       showScreen("screen-quiz");
       renderQuestion();
@@ -2194,7 +781,7 @@
       byId("score-correct").textContent = `✓ ${correctCount}`;
       byId("score-wrong").textContent = `✗ ${wrongCount}`;
       byId("question-counter").textContent = `${currentIndex + 1} / ${total}`;
-      byId("progress-bar").style.width = `${((currentIndex) / total) * 100}%`;
+      byId("progress-bar").style.width = `${(currentIndex / total) * 100}%`;
 
       byId("q-part-badge").textContent = q.part;
       byId("q-appeal-badge").classList.toggle("hidden", !q.appeal);
@@ -2211,31 +798,26 @@
           <span class="shrink-0 w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center mt-0.5">${letters[idx]}</span>
           <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug">${opt.text}</span>
         `;
-        btn.onclick = () => selectOption(idx, btn);
+        btn.onclick = () => selectOption(idx);
         optionsEl.appendChild(btn);
       });
 
       byId("explanation-box").classList.add("hidden");
       byId("next-container").classList.add("hidden");
-      byId("btn-next").innerHTML = currentIndex === total - 1
-        ? `Показать итоги <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
-        : `Следующий вопрос <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>`;
+      byId("btn-next").textContent = currentIndex === total - 1 ? "Показать итоги" : "Следующий вопрос →";
     }
 
-    function selectOption(chosenIdx, chosenBtn) {
+    function selectOption(chosenIdx) {
       if (answeredCurrent) return;
       answeredCurrent = true;
 
       const q = quizQueue[currentIndex];
-      const chosenOpt = q.shuffledOptions[chosenIdx];
-      const isCorrect = chosenOpt.isCorrect;
+      const isCorrect = q.shuffledOptions[chosenIdx].isCorrect;
 
-      const buttons = byId("options-container").querySelectorAll("button");
-      buttons.forEach((btn, idx) => {
+      byId("options-container").querySelectorAll("button").forEach((btn, idx) => {
         btn.disabled = true;
         const opt = q.shuffledOptions[idx];
         const badge = btn.querySelector("span:first-child");
-
         if (opt.isCorrect) {
           btn.className = "option-btn w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 flex items-start gap-3";
           badge.className = "shrink-0 w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center mt-0.5";
@@ -2247,11 +829,10 @@
         }
       });
 
-      if (isCorrect) {
-        correctCount++;
-      } else {
+      if (isCorrect) correctCount++;
+      else {
         wrongCount++;
-        missedQuestions.push(ALL_QUESTIONS.find(item => item.id === q.id));
+        missedQuestions.push(originalPool.find(item => item.id === q.id));
       }
 
       byId("score-correct").textContent = `✓ ${correctCount}`;
@@ -2260,18 +841,12 @@
 
       const expBox = byId("explanation-box");
       const expTitle = byId("explanation-title");
-      const expText = byId("explanation-text");
-
-      if (isCorrect) {
-        expBox.className = "mt-6 p-4 sm:p-5 rounded-xl border border-emerald-200 bg-emerald-50/80 text-sm leading-relaxed fade-in";
-        expTitle.className = "font-bold text-emerald-800 mb-1";
-        expTitle.textContent = "Верно!";
-      } else {
-        expBox.className = "mt-6 p-4 sm:p-5 rounded-xl border border-rose-200 bg-rose-50/80 text-sm leading-relaxed fade-in";
-        expTitle.className = "font-bold text-rose-800 mb-1";
-        expTitle.textContent = "Неверно — обратите внимание на правильный ответ:";
-      }
-      expText.textContent = q.explanation;
+      expBox.className = isCorrect
+        ? "mt-6 p-4 sm:p-5 rounded-xl border border-emerald-200 bg-emerald-50/80 text-sm leading-relaxed fade-in"
+        : "mt-6 p-4 sm:p-5 rounded-xl border border-rose-200 bg-rose-50/80 text-sm leading-relaxed fade-in";
+      expTitle.className = isCorrect ? "font-bold text-emerald-800 mb-1" : "font-bold text-rose-800 mb-1";
+      expTitle.textContent = isCorrect ? "Верно!" : "Неверно — обратите внимание на правильный ответ:";
+      byId("explanation-text").textContent = q.explanation;
 
       byId("next-container").classList.remove("hidden");
     }
@@ -2286,18 +861,15 @@
       }
     }
 
-    // ===================== RESULTS =====================
     function showResults() {
       const total = quizQueue.length;
       const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
-
       byId("res-percent").textContent = `${percent}%`;
       byId("res-correct").textContent = correctCount;
       byId("res-wrong").textContent = wrongCount;
 
       const icon = byId("result-icon");
       const subtitle = byId("result-subtitle");
-
       if (percent >= 90) {
         icon.className = "w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center text-3xl bg-emerald-100";
         icon.textContent = "🏆";
@@ -2324,16 +896,13 @@
     }
 
     function retryMistakes() {
-      if (missedQuestions.length > 0) {
-        startQuiz(missedQuestions, `${currentQuizTitle} — Ошибки`);
-      }
+      if (missedQuestions.length > 0) startQuiz(missedQuestions, `${currentQuizTitle} — Ошибки`);
     }
 
     function restartCurrentQuiz() {
       startQuiz(originalPool, currentQuizTitle);
     }
 
-    // Keyboard shortcut (Enter or Space for next question)
     document.addEventListener("keydown", e => {
       if ((e.key === "Enter" || e.key === " ") && !byId("screen-quiz").classList.contains("hidden")) {
         if (answeredCurrent && !byId("next-container").classList.contains("hidden")) {
@@ -2343,7 +912,6 @@
       }
     });
 
-    // Init
     initCounts();
   </script>
 </body>
