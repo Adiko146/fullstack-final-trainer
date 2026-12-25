@@ -48,7 +48,7 @@
       <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">Выберите раздел для подготовки</h1>
         <p class="text-slate-600 text-sm sm:text-base">
-          Вопросы и ответы на <span class="font-semibold text-slate-800">английском</span>, объяснения на <span class="font-semibold text-slate-800">русском</span>. Без искусственных дублей — только уникальные вопросы, подтемы для апелляции и сохранение ошибок.
+          Вопросы и ответы на <span class="font-semibold text-slate-800">английском</span>, объяснения на <span class="font-semibold text-slate-800">русском</span>. Без искусственных дублей — только уникальные вопросы, режим экзамена-микса и сохранение ошибок.
         </p>
       </div>
 
@@ -67,6 +67,28 @@
           </button>
           <button onclick="clearSavedMistakes()" class="px-3 py-2.5 rounded-xl bg-white hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-xs sm:text-sm transition-colors" title="Очистить список ошибок">
             Сбросить
+          </button>
+        </div>
+      </div>
+
+      <!-- Exam Mix Banner -->
+      <div class="mb-6 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full mb-2">
+            <span>🔥 Режим экзамена</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold leading-tight">Микс из всех вопросов (Backend + Frontend + Банк 117)</h2>
+          <p class="text-indigo-100 text-xs sm:text-sm mt-1">Случайная выборка со всех разделов для проверки реальной готовности к сессии (цель: 70%+).</p>
+        </div>
+        <div class="flex flex-wrap gap-2 w-full sm:w-auto shrink-0">
+          <button onclick="startMixQuiz(30)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-xs sm:text-sm shadow-sm transition-colors">
+            30 вопр.
+          </button>
+          <button onclick="startMixQuiz(50)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white border border-white/30 font-bold text-xs sm:text-sm transition-colors">
+            50 вопр.
+          </button>
+          <button onclick="startMixQuiz(0)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs sm:text-sm transition-colors">
+            Все (<span id="count-all-mix">0</span>)
           </button>
         </div>
       </div>
@@ -164,7 +186,7 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
         <div class="flex flex-wrap items-center gap-2 mb-4">
           <span id="q-part-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700"></span>
-          <span id="q-appeal-badge" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Апелляция</span>
+          <span id="q-diff-badge" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-full"></span>
         </div>
         <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-6"></h3>
         <div id="options-container" class="flex flex-col gap-3"></div>
@@ -215,7 +237,7 @@
   </footer>
 
   <script>
-    // ===================== 1. UNIQUE MATERIAL QUESTIONS (NO DUPLICATES) =====================
+    // ===================== 1. UNIQUE MATERIAL QUESTIONS (UNTOUCHED) =====================
     const MATERIAL_QUESTIONS = [
       // --- Backend: Setup & Spring Boot (Lab 1) ---
       { id: 1001, category: "backend", subtopic: "be_setup", part: "Backend • Lab 1", q: "What is the minimum Java JDK version required for Spring Boot 3 and Eclipse in Lab 1?", options: ["JDK 17 or higher", "JDK 8", "JDK 11", "JDK 6", "JDK 14"], answer: 0, explanation: "В Lab 1 указано, что для Eclipse и Spring Boot 3 необходим JDK версии 17 или выше (проверяется командой java -version)." },
@@ -409,19 +431,19 @@
       { id: 102, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What is the CSV file format?", options: ["Plain text tabular data separated by commas", "A database file that is created by MariaDB", "A binary image format for vector icons", "A compressed Java archive for Spring Boot", "A stylesheet format used by Material UI"], answer: 0, explanation: "CSV (Comma-Separated Values) — простой текстовый формат табличных данных, разделённых запятыми." },
       { id: 103, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] A password is saved in the database. How should the backend store it?", options: ["Hashed with a salted algorithm like BCrypt", "As readable plain text so support can display it back", "Encoded in Base64 directly inside application.properties", "Saved in a public JSON configuration file on the frontend", "Stored directly inside the browser URL query parameters"], answer: 0, explanation: "Пароли всегда хранятся в виде одностороннего хэша с солью (BCryptPasswordEncoder), никогда не в открытом виде." },
       { id: 104, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What is minification of JavaScript code?", options: ["Removing whitespace and shortening identifiers", "Splitting the code into very small functions", "Converting JavaScript files into SQL scripts", "Deleting all event handlers before deployment", "Encrypting source files with a user password"], answer: 0, explanation: "Минификация удаляет пробелы/комментарии и укорачивает имена переменных для уменьшения размера бандла без изменения логики." },
-      { id: 105, source: "material", appeal: true, part: "RK1 (Backend)", q: "[Easy] Which annotation commonly marks a service-layer component in Spring?", options: ["@Service", "@PathVariable", "@Entity", "@RequestBody", "@Table"], answer: 0, explanation: "@Service помечает класс слоя бизнес-логики (сервиса) как Spring-бин. @PathVariable используется в контроллере для чтения параметров URL." },
-      { id: 106, source: "material", appeal: true, part: "RK1 (Backend)", q: "[Medium] What does @Autowired generally do?", options: ["Injects a matching Spring bean dependency", "Creates a SQL table for the annotated class", "Encrypts passwords before saving to the database", "Maps an HTTP GET request to a controller method", "Starts the embedded Apache Tomcat server"], answer: 0, explanation: "@Autowired автоматически внедряет подходящий Spring-бин (Dependency Injection). За создание SQL-таблиц отвечает @Entity / Hibernate." },
-      { id: 107, source: "material", appeal: true, part: "RK1 (Backend)", q: "[Easy] What does ORM stand for?", options: ["Object-Relational Mapping", "Open Resource Management", "Online Request Manager", "Object Routing Module", "Operational Record Model"], answer: 0, explanation: "ORM = Object-Relational Mapping (объектно-реляционное отображение) — связывает Java-классы (@Entity) с таблицами реляционной БД." },
-      { id: 108, source: "material", appeal: true, part: "RK1 (Backend)", q: "[Medium] What does HTTP 401 generally indicate?", options: ["Authentication is required or credentials are invalid", "The requested resource could not be found", "The server is currently unavailable for requests", "The request succeeded and created a new record", "The user is logged in but lacks permission"], answer: 0, explanation: "401 Unauthorized — не аутентифицирован (нет токена или он невалиден). Не найдено — это 404, нет прав — 403." },
-      { id: 109, source: "material", appeal: true, part: "RK1 (Backend)", q: "[Medium] What is the purpose of Spring Security?", options: ["Handle authentication and authorization for the app", "Generate all of the business rules automatically", "Compile React JSX templates into plain JavaScript", "Create relational SQL tables without Hibernate", "Bundle static frontend assets into dist/"], answer: 0, explanation: "Spring Security отвечает за аутентификацию (кто ты) и авторизацию (что тебе разрешено), защиту эндпоинтов и фильтры безопасности." },
-      { id: 110, source: "material", appeal: true, part: "RK1 (Backend)", q: "[Hard] Is a typical signed JWT payload automatically encrypted?", options: ["No, it is only Base64Url-encoded and readable", "Only when the payload contains a username claim", "Yes, it is always encrypted with AES-256 by default", "Yes, only the database can decode the payload", "Only when sent over HTTP GET requests"], answer: 0, explanation: "Обычный подписанный JWT (JWS) НЕ зашифрован — его Payload просто закодирован в Base64Url. Подпись защищает от подделки, но не скрывает данные." },
-      { id: 111, source: "material", appeal: true, part: "RK1 (Backend)", q: "[Medium] What does @DataJpaTest focus on testing?", options: ["JPA repositories and the persistence layer", "Only OAuth authorization servers and tokens", "React UI components inside virtual jsdom", "Docker container builds and Nginx routing", "CSS layouts and Material UI themes"], answer: 0, explanation: "@DataJpaTest поднимает только срез (slice) JPA/Hibernate и репозиториев для быстрого тестирования запросов к БД." },
-      { id: 112, source: "material", appeal: true, part: "RK2 (Frontend & DevOps)", q: "[Medium] A component shows stale data after the user clicks a button. Which fix is most likely correct?", options: ["Update state immutably or refetch/invalidate data", "Delete the component and create it again manually", "Disable React StrictMode in index.html", "Replace all buttons with plain HTML anchor tags", "Restart the Vite dev server on every click"], answer: 0, explanation: "Если отображаются устаревшие данные, нужно корректно обновить state через setter (без мутации) или инвалидировать/перезапросить данные (например, invalidateQueries)." },
-      { id: 113, source: "material", appeal: true, part: "RK2 (Frontend & DevOps)", q: "[Easy] What does one-way data flow mean in React?", options: ["Data flows downward from parent to child via props", "Data is copied between all sibling components", "Child components directly mutate parent variables", "State is stored only in browser localStorage", "CSS styles cascade upward from child to parent"], answer: 0, explanation: "Однонаправленный поток данных (one-way data flow): данные передаются сверху вниз от родителя к ребёнку через props." },
-      { id: 114, source: "material", appeal: true, part: "RK2 (Frontend & DevOps)", q: "[Easy] What is the difference between function and class components?", options: ["Function components use hooks; classes extend Component", "Class components are only used for styling", "Function components cannot accept any props", "Class components cannot hold any local state", "Both use completely different JSX syntax rules"], answer: 0, explanation: "Функциональные компоненты — это обычные JS-функции, которые используют хуки (useState, useEffect). Классовые наследуются от React.Component." },
-      { id: 115, source: "material", appeal: true, part: "RK2 (Frontend & DevOps)", q: "[Easy] What is the role of the Stack component in the car dialog form?", options: ["Arranges form fields with consistent vertical spacing", "Sends the whole form to the server on submit", "Validates all form inputs using Zod schemas", "Stores the JWT token in sessionStorage", "Opens a confirmation modal before deleting"], answer: 0, explanation: "MUI Stack — компонент раскладки (layout), который выстраивает поля формы в колонку или строку с заданным отступом (spacing)." },
-      { id: 116, source: "material", appeal: true, part: "RK2 (Frontend & DevOps)", q: "[Medium] Why is a production build different from development mode?", options: ["It is minified, optimized, and bundled for performance", "It is rebuilt on every single code change", "It keeps all dev-only debugging tools enabled by default", "It runs the Vite dev server directly on the user's browser", "It disables tree-shaking to preserve unused code"], answer: 0, explanation: "Production-сборка (npm run build) минифицируется, оптимизируется и собирается в статические бандлы (dist/) для быстрой загрузки в браузере." },
-      { id: 117, source: "material", appeal: true, part: "RK2 (Frontend & DevOps)", q: "[Medium] How does a container differ from a virtual machine?", options: ["Containers share the host OS kernel and are lightweight", "A container always needs its own physical server", "A virtual machine cannot run inside cloud providers", "Containers boot slower because they include a full OS", "Virtual machines do not isolate running applications"], answer: 0, explanation: "Контейнеры (Docker) используют ядро хостовой ОС, поэтому они намного легче и запускаются быстрее виртуальных машин, каждая из которых несёт свою гостевую ОС." }
+      { id: 105, source: "material", part: "RK1 (Backend)", q: "[Easy] Which annotation commonly marks a service-layer component in Spring?", options: ["@Service", "@PathVariable", "@Entity", "@RequestBody", "@Table"], answer: 0, explanation: "@Service помечает класс слоя бизнес-логики (сервиса) как Spring-бин. @PathVariable используется в контроллере для чтения параметров URL." },
+      { id: 106, source: "material", part: "RK1 (Backend)", q: "[Medium] What does @Autowired generally do?", options: ["Injects a matching Spring bean dependency", "Creates a SQL table for the annotated class", "Encrypts passwords before saving to the database", "Maps an HTTP GET request to a controller method", "Starts the embedded Apache Tomcat server"], answer: 0, explanation: "@Autowired автоматически внедряет подходящий Spring-бин (Dependency Injection). За создание SQL-таблиц отвечает @Entity / Hibernate." },
+      { id: 107, source: "material", part: "RK1 (Backend)", q: "[Easy] What does ORM stand for?", options: ["Object-Relational Mapping", "Open Resource Management", "Online Request Manager", "Object Routing Module", "Operational Record Model"], answer: 0, explanation: "ORM = Object-Relational Mapping (объектно-реляционное отображение) — связывает Java-классы (@Entity) с таблицами реляционной БД." },
+      { id: 108, source: "material", part: "RK1 (Backend)", q: "[Medium] What does HTTP 401 generally indicate?", options: ["Authentication is required or credentials are invalid", "The requested resource could not be found", "The server is currently unavailable for requests", "The request succeeded and created a new record", "The user is logged in but lacks permission"], answer: 0, explanation: "401 Unauthorized — не аутентифицирован (нет токена или он невалиден). Не найдено — это 404, нет прав — 403." },
+      { id: 109, source: "material", part: "RK1 (Backend)", q: "[Medium] What is the purpose of Spring Security?", options: ["Handle authentication and authorization for the app", "Generate all of the business rules automatically", "Compile React JSX templates into plain JavaScript", "Create relational SQL tables without Hibernate", "Bundle static frontend assets into dist/"], answer: 0, explanation: "Spring Security отвечает за аутентификацию (кто ты) и авторизацию (что тебе разрешено), защиту эндпоинтов и фильтры безопасности." },
+      { id: 110, source: "material", part: "RK1 (Backend)", q: "[Hard] Is a typical signed JWT payload automatically encrypted?", options: ["No, it is only Base64Url-encoded and readable", "Only when the payload contains a username claim", "Yes, it is always encrypted with AES-256 by default", "Yes, only the database can decode the payload", "Only when sent over HTTP GET requests"], answer: 0, explanation: "Обычный подписанный JWT (JWS) НЕ зашифрован — его Payload просто закодирован в Base64Url. Подпись защищает от подделки, но не скрывает данные." },
+      { id: 111, source: "material", part: "RK1 (Backend)", q: "[Medium] What does @DataJpaTest focus on testing?", options: ["JPA repositories and the persistence layer", "Only OAuth authorization servers and tokens", "React UI components inside virtual jsdom", "Docker container builds and Nginx routing", "CSS layouts and Material UI themes"], answer: 0, explanation: "@DataJpaTest поднимает только срез (slice) JPA/Hibernate и репозиториев для быстрого тестирования запросов к БД." },
+      { id: 112, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] A component shows stale data after the user clicks a button. Which fix is most likely correct?", options: ["Update state immutably or refetch/invalidate data", "Delete the component and create it again manually", "Disable React StrictMode in index.html", "Replace all buttons with plain HTML anchor tags", "Restart the Vite dev server on every click"], answer: 0, explanation: "Если отображаются устаревшие данные, нужно корректно обновить state через setter (без мутации) или инвалидировать/перезапросить данные (например, invalidateQueries)." },
+      { id: 113, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What does one-way data flow mean in React?", options: ["Data flows downward from parent to child via props", "Data is copied between all sibling components", "Child components directly mutate parent variables", "State is stored only in browser localStorage", "CSS styles cascade upward from child to parent"], answer: 0, explanation: "Однонаправленный поток данных (one-way data flow): данные передаются сверху вниз от родителя к ребёнку через props." },
+      { id: 114, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What is the difference between function and class components?", options: ["Function components use hooks; classes extend Component", "Class components are only used for styling", "Function components cannot accept any props", "Class components cannot hold any local state", "Both use completely different JSX syntax rules"], answer: 0, explanation: "Функциональные компоненты — это обычные JS-функции, которые используют хуки (useState, useEffect). Классовые наследуются от React.Component." },
+      { id: 115, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Easy] What is the role of the Stack component in the car dialog form?", options: ["Arranges form fields with consistent vertical spacing", "Sends the whole form to the server on submit", "Validates all form inputs using Zod schemas", "Stores the JWT token in sessionStorage", "Opens a confirmation modal before deleting"], answer: 0, explanation: "MUI Stack — компонент раскладки (layout), который выстраивает поля формы в колонку или строку с заданным отступом (spacing)." },
+      { id: 116, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] Why is a production build different from development mode?", options: ["It is minified, optimized, and bundled for performance", "It is rebuilt on every single code change", "It keeps all dev-only debugging tools enabled by default", "It runs the Vite dev server directly on the user's browser", "It disables tree-shaking to preserve unused code"], answer: 0, explanation: "Production-сборка (npm run build) минифицируется, оптимизируется и собирается в статические бандлы (dist/) для быстрой загрузки в браузере." },
+      { id: 117, source: "material", part: "RK2 (Frontend & DevOps)", q: "[Medium] How does a container differ from a virtual machine?", options: ["Containers share the host OS kernel and are lightweight", "A container always needs its own physical server", "A virtual machine cannot run inside cloud providers", "Containers boot slower because they include a full OS", "Virtual machines do not isolate running applications"], answer: 0, explanation: "Контейнеры (Docker) используют ядро хостовой ОС, поэтому они намного легче и запускаются быстрее виртуальных машин, каждая из которых несёт свою гостевую ОС." }
     ];
 
     const APPEAL_SUBTOPICS = [
@@ -432,8 +454,9 @@
       { id: "app_devops",  name: "DevOps: Git, Gradle, CI, AWS & Docker", match: q => [15,38,40,41,47,72,76,77,90,101,117].includes(q.id) }
     ];
 
+    const ALL_QUESTIONS = [...MATERIAL_QUESTIONS, ...APPEAL_QUESTIONS];
     const ALL_QUESTIONS_BY_ID = new Map();
-    [...MATERIAL_QUESTIONS, ...APPEAL_QUESTIONS].forEach(q => ALL_QUESTIONS_BY_ID.set(q.id, q));
+    ALL_QUESTIONS.forEach(q => ALL_QUESTIONS_BY_ID.set(q.id, q));
 
     // ===================== SUBTOPICS CONFIG =====================
     const CATEGORIES = {
@@ -530,6 +553,24 @@
       startQuiz(pool, `Повторение ошибок (${pool.length})`);
     }
 
+    function startMixQuiz(limit) {
+      currentCategory = "mix";
+      const shuffledAll = shuffle(ALL_QUESTIONS);
+      const pool = limit > 0 ? shuffledAll.slice(0, limit) : shuffledAll;
+      const label = limit > 0 ? `Экзамен-микс (${pool.length} вопр.)` : `Полный микс (${pool.length} вопр.)`;
+      startQuiz(pool, label);
+    }
+
+    // ===================== DIFFICULTY HELPER =====================
+    function parseDifficultyAndText(rawText) {
+      const match = rawText.match(/^\[(Easy|Medium|Hard)\]\s*/i);
+      if (match) {
+        const level = match[1].charAt(0).toUpperCase() + match[1].slice(1).toLowerCase();
+        return { level, cleanText: rawText.slice(match[0].length) };
+      }
+      return { level: null, cleanText: rawText };
+    }
+
     // ===================== APP STATE =====================
     let currentCategory = null;
     let currentQuizTitle = "";
@@ -562,9 +603,11 @@
     function initCounts() {
       const beCount = MATERIAL_QUESTIONS.filter(q => q.category === "backend").length;
       const feCount = MATERIAL_QUESTIONS.filter(q => q.category === "frontend").length;
+      const allCount = ALL_QUESTIONS.length;
       byId("count-backend").textContent = `${beCount} вопр.`;
       byId("count-frontend").textContent = `${feCount} вопр.`;
       byId("count-appeal").textContent = `${APPEAL_QUESTIONS.length} вопр.`;
+      byId("count-all-mix").textContent = allCount;
       byId("header-subtitle").textContent = `Backend (${beCount}) • Frontend (${feCount}) • Апелляция (${APPEAL_QUESTIONS.length})`;
       updateMistakesUI();
     }
@@ -626,7 +669,7 @@
     }
 
     function backFromQuiz() {
-      if (currentCategory === "mistakes" || !currentCategory) goHome();
+      if (currentCategory === "mistakes" || currentCategory === "mix" || !currentCategory) goHome();
       else openCategory(currentCategory);
     }
 
@@ -658,8 +701,22 @@
       byId("progress-bar").style.width = `${(currentIndex / total) * 100}%`;
 
       byId("q-part-badge").textContent = q.part;
-      byId("q-appeal-badge").classList.toggle("hidden", !q.appeal);
-      byId("question-text").textContent = q.q;
+
+      const { level, cleanText } = parseDifficultyAndText(q.q);
+      const diffBadge = byId("q-diff-badge");
+      if (level) {
+        const diffStyles = {
+          Easy: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+          Medium: "bg-amber-50 text-amber-800 border border-amber-200",
+          Hard: "bg-rose-50 text-rose-700 border border-rose-200"
+        }[level];
+        diffBadge.className = `text-[11px] font-semibold px-2.5 py-1 rounded-full ${diffStyles}`;
+        diffBadge.textContent = level;
+      } else {
+        diffBadge.className = "hidden";
+      }
+
+      byId("question-text").textContent = level ? `${level} • ${cleanText}` : q.q;
 
       const optionsEl = byId("options-container");
       optionsEl.innerHTML = "";
