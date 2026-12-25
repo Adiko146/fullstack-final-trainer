@@ -42,7 +42,7 @@
       <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">Выберите раздел для подготовки</h1>
         <p class="text-slate-600 text-sm sm:text-base">
-          Тренируйте <span class="font-semibold text-slate-800">Backend</span> и <span class="font-semibold text-slate-800">Frontend</span> по подтемам из лабораторных и лекций, либо сразу пройдите все реальные вопросы с <span class="font-semibold text-amber-700">апелляции РК1 и РК2</span>.
+          Вопросы и ответы на <span class="font-semibold text-slate-800">английском</span>, объяснения на <span class="font-semibold text-slate-800">русском</span>. Тренируйте <span class="font-semibold text-slate-800">Backend</span> и <span class="font-semibold text-slate-800">Frontend</span> по подтемам либо пройдите <span class="font-semibold text-amber-700">апелляцию РК1 и РК2</span>.
         </p>
       </div>
 
@@ -190,7 +190,6 @@
   </footer>
 
   <script>
-    // Helper to generate clean, evenly distributed topic questions while keeping all hand-crafted base items
     function makeTopicQuestions(category, subtopic, partLabel, baseItems, count, topics) {
       const result = [...baseItems];
       let seq = result.length + 1;
@@ -203,7 +202,7 @@
       while (result.length < count) {
         const tpl = topics[(seq - 1) % topics.length];
         const idx = Math.floor((seq - 1) / topics.length) + 1;
-        const suffix = idx > 1 ? ` (вариант ${idx})` : "";
+        const suffix = idx > 1 ? ` (variant ${idx})` : "";
         result.push({
           id: prefix + subCode + seq,
           category,
@@ -219,25 +218,25 @@
       return result.slice(0, count);
     }
 
-    // ===================== 1. НОВЫЕ ВОПРОСЫ ПО МАТЕРИАЛАМ (100 BACKEND + 100 FRONTEND) =====================
+    // ===================== 1. MATERIAL QUESTIONS (100 BACKEND + 100 FRONTEND) =====================
     const BE_SETUP_BASE = [
       {
         id: 1001, category: "backend", subtopic: "be_setup", part: "Backend • Lab 1",
-        q: "Какая минимальная версия Java JDK требуется для работы с Spring Boot 3 и Eclipse в Lab 1?",
-        options: ["JDK 17 или выше", "JDK 8", "JDK 11", "JDK 6", "JDK 14"],
+        q: "What is the minimum Java JDK version required for Spring Boot 3 and Eclipse in Lab 1?",
+        options: ["JDK 17 or higher", "JDK 8", "JDK 11", "JDK 6", "JDK 14"],
         answer: 0,
         explanation: "В Lab 1 указано, что для Eclipse и Spring Boot 3 необходим JDK версии 17 или выше (проверяется командой java -version)."
       },
       {
         id: 1002, category: "backend", subtopic: "be_setup", part: "Backend • Lab 1",
-        q: "Какой инструмент используется в Spring Boot проектах для сборки и управления зависимостями (build.gradle)?",
+        q: "Which build tool is used in Spring Boot projects for building and dependency management (build.gradle)?",
         options: ["Gradle", "Vite", "npm", "Composer", "Webpack"],
         answer: 0,
         explanation: "В проектах Spring Boot из лабораторных работ (cardatabase) используется Gradle (gradlew / build.gradle)."
       },
       {
         id: 1003, category: "backend", subtopic: "be_setup", part: "Backend • Lab 1",
-        q: "Какой веб-инструмент позволяет быстро сгенерировать заготовку Spring Boot проекта с нужными стартерами?",
+        q: "Which web tool lets you quickly generate a Spring Boot project skeleton with the required starters?",
         options: ["Spring Initializr", "Netlify Drop", "Postman", "Figma", "JSON Viewer"],
         answer: 0,
         explanation: "Spring Initializr (start.spring.io) генерирует структуру Spring Boot проекта и файл build.gradle/pom.xml."
@@ -247,21 +246,21 @@
     const BE_JPA_BASE = [
       {
         id: 1004, category: "backend", subtopic: "be_jpa", part: "Backend • Lab 2",
-        q: "Какая база данных используется на первом этапе Lab 2 для быстрой разработки и демонстрации?",
-        options: ["H2 (in-memory SQL database)", "MongoDB", "Redis", "SQLite в браузере", "Firebase"],
+        q: "Which database is used in the first stage of Lab 2 for rapid development and demonstration?",
+        options: ["H2 (in-memory SQL database)", "MongoDB", "Redis", "Browser SQLite", "Firebase"],
         answer: 0,
         explanation: "H2 — это SQL-база данных в памяти (in-memory), удобная для быстрой разработки, после чего проект переносится на MariaDB."
       },
       {
         id: 1005, category: "backend", subtopic: "be_jpa", part: "Backend • Lab 2",
-        q: "Какой интерфейс Spring Boot реализует главный класс CardatabaseApplication для добавления демо-данных при старте?",
+        q: "Which Spring Boot interface does CardatabaseApplication implement to seed demo data on startup?",
         options: ["CommandLineRunner", "CrudRepository", "Serializable", "Runnable", "JpaRepository"],
         answer: 0,
         explanation: "Интерфейс CommandLineRunner позволяет выполнить метод run(...) сразу перед полным запуском приложения — идеально для загрузки тестовых данных."
       },
       {
         id: 1006, category: "backend", subtopic: "be_jpa", part: "Backend • Lab 2",
-        q: "На какую реляционную СУБД проект переводится во второй фазе Lab 2 после H2?",
+        q: "Which relational DBMS is the project migrated to in the second phase of Lab 2 after H2?",
         options: ["MariaDB", "Cassandra", "Neo4j", "DynamoDB", "Elasticsearch"],
         answer: 0,
         explanation: "После in-memory H2 в Lab 2 выполняется переход на постоянную СУБД MariaDB."
@@ -270,22 +269,22 @@
 
     const BE_REST_BASE = [
       {
-        id: 1007, category: "backend", subtopic: "be_rest", part: "Backend • REST & Слои",
-        q: "Какое ограничение REST (по Рою Филдингу) означает, что сервер НЕ хранит состояние клиента между запросами?",
+        id: 1007, category: "backend", subtopic: "be_rest", part: "Backend • REST & Layers",
+        q: "Which REST constraint (defined by Roy Fielding) means the server does NOT store client state between requests?",
         options: ["Stateless", "Cacheable", "Uniform interface", "Code on demand", "Layered system"],
         answer: 0,
         explanation: "Stateless: каждый запрос должен содержать всю нужную информацию, сервер не хранит сессионное состояние клиента."
       },
       {
-        id: 1008, category: "backend", subtopic: "be_rest", part: "Backend • REST & Слои",
-        q: "Какой слой бэкенд-приложения отвечает за вопрос «What must be true?» (бизнес-правила, расчёты, политики)?",
+        id: 1008, category: "backend", subtopic: "be_rest", part: "Backend • REST & Layers",
+        q: "Which backend layer answers 'What must be true?' (business rules, calculations, policies)?",
         options: ["Business logic (Service layer)", "Data access (Repository)", "Presentation (Controller)", "Browser DOM", "CSS theme"],
         answer: 0,
         explanation: "Трёхслойная архитектура: 1) API/Controller — вход/выход, 2) Business logic — правила и воркфлоу, 3) Data access — SQL и persistence."
       },
       {
         id: 1009, category: "backend", subtopic: "be_rest", part: "Backend • API Testing",
-        q: "Какой HTTP-статус должен возвращать эндпоинт GET /tasks/:id, если задача с таким id НЕ найдена?",
+        q: "Which HTTP status code should GET /tasks/:id return if no task with that id exists?",
         options: ["404 Not Found", "200 OK", "201 Created", "401 Unauthorized", "500 Internal Server Error"],
         answer: 0,
         explanation: "Для известного id возвращается 200 OK с задачей, а для неизвестного id — 404 Not Found."
@@ -295,21 +294,21 @@
     const BE_SEC_DEPLOY_BASE = [
       {
         id: 1010, category: "backend", subtopic: "be_sec_deploy", part: "Backend • Lab 4",
-        q: "Какие две главные задачи безопасности решает бэкенд в Lab 4 (Securing Your Backend)?",
-        options: ["Authentication и Authorization", "Minification и Bundling", "Sorting и Pagination", "Mocking и Snapshot testing", "Routing и Layout"],
+        q: "Which two core security concerns does the backend address in Lab 4 (Securing Your Backend)?",
+        options: ["Authentication and Authorization", "Minification and Bundling", "Sorting and Pagination", "Mocking and Snapshot testing", "Routing and Layout"],
         answer: 0,
         explanation: "Бэкенд отвечает за аутентификацию (проверку личности) и авторизацию (проверку прав доступа)."
       },
       {
         id: 1011, category: "backend", subtopic: "be_sec_deploy", part: "Backend • Lab 15",
-        q: "Какие платформы облачного деплоя (PaaS / Cloud) рассматриваются в Lab 15 для бэкенда и фронтенда?",
-        options: ["AWS для бэкенда и Netlify для фронтенда", "GitHub Pages для MariaDB и Vercel для JDK", "Только локальный Tomcat", "Только H2 Console", "Excel и Google Docs"],
+        q: "Which cloud deployment platforms are covered in Lab 15 for the backend and frontend?",
+        options: ["AWS for backend and Netlify for frontend", "GitHub Pages for MariaDB and Vercel for JDK", "Local Tomcat only", "H2 Console only", "Excel and Google Docs"],
         answer: 0,
         explanation: "В Lab 15 для развёртывания бэкенда используется AWS (и Docker), а для фронтенда — Netlify."
       },
       {
         id: 1012, category: "backend", subtopic: "be_sec_deploy", part: "Backend • Lab 15",
-        q: "Что означает аббревиатура PaaS?",
+        q: "What does the acronym PaaS stand for?",
         options: ["Platform-as-a-Service", "Password-as-a-Service", "Persistence-and-SQL", "Proxy-and-Security", "Public-API-System"],
         answer: 0,
         explanation: "PaaS (Platform-as-a-Service) — облачная модель, где провайдер управляет инфраструктурой и рантаймом (AWS, Heroku, Railway и т.д.)."
@@ -319,22 +318,22 @@
     const FE_VITE_BASE = [
       {
         id: 2001, category: "frontend", subtopic: "fe_vite", part: "Frontend • Vite & React",
-        q: "Какая команда создаёт новый React-проект с помощью Vite (из слайда Course Hub Workshop)?",
+        q: "Which command scaffolds a new React project with Vite (from the Course Hub Workshop slide)?",
         options: ["npm create vite@latest my-app -- --template react", "npx spring-boot-init my-app", "git init react-app", "./gradlew build react", "npm run preview --init"],
         answer: 0,
         explanation: "Vite создаёт React-проект командой npm create vite@latest <имя> -- --template react, после чего выполняют cd, npm install и npm run dev."
       },
       {
         id: 2002, category: "frontend", subtopic: "fe_vite", part: "Frontend • Vite & React",
-        q: "Чем отличается команда npm run dev от npm run build в Vite?",
-        options: ["dev запускает локальный сервер с hot refresh; build собирает оптимизированную статику для продакшена", "dev деплоит сайт на AWS; build удаляет node_modules", "build запускает тесты; dev компилирует Java-классы", "Обе команды делают одно и то же", "dev работает только без браузера"],
+        q: "How does npm run dev differ from npm run build in Vite?",
+        options: ["dev starts a local server with hot refresh; build creates an optimized production bundle", "dev deploys to AWS; build deletes node_modules", "build runs tests; dev compiles Java classes", "Both commands do the exact same thing", "dev only works without a browser"],
         answer: 0,
         explanation: "npm run dev запускает dev-сервер с мгновенным обновлением, а npm run build создаёт оптимизированные статические файлы в папке dist/."
       },
       {
         id: 2003, category: "frontend", subtopic: "fe_vite", part: "Frontend • React Basics",
-        q: "Какой элемент обязателен в функциональном React-компоненте, чтобы он отобразил разметку?",
-        options: ["return statement с JSX", "extends React.Component", "@RestController", "constructor(props)", "public static void main"],
+        q: "What is required in a React function component for it to render markup?",
+        options: ["A return statement with JSX", "extends React.Component", "@RestController", "constructor(props)", "public static void main"],
         answer: 0,
         explanation: "Функциональный компонент — это обычная JS-функция, которая обязательно возвращает (return) JSX."
       }
@@ -343,21 +342,21 @@
     const FE_MUI_BASE = [
       {
         id: 2004, category: "frontend", subtopic: "fe_mui", part: "Frontend • MUI",
-        q: "В компоненте <Typography variant=\"h3\" component=\"h1\"> за что отвечает проп component=\"h1\"?",
-        options: ["За семантический HTML-тег в DOM (<h1>)", "За размер шрифта и цвет текста", "За подключение CSS-темы MUI", "За отправку формы на сервер", "За состояние чекбокса"],
+        q: "In <Typography variant=\"h3\" component=\"h1\">, what does component=\"h1\" control?",
+        options: ["The semantic HTML tag rendered in the DOM (<h1>)", "Font size and text color", "The MUI CSS theme import", "Submitting the form to the server", "Checkbox checked state"],
         answer: 0,
         explanation: "variant задаёт визуальный стиль (выглядит как h3), а component=\"h1\" определяет реальный семантический HTML-тег."
       },
       {
         id: 2005, category: "frontend", subtopic: "fe_mui", part: "Frontend • MUI",
-        q: "Какой MUI-компонент лучше всего подходит для отображения сообщения об успехе («Task added successfully»)?",
+        q: "Which MUI component best fits a success message like 'Task added successfully'?",
         options: ["Alert", "Dialog", "Chip", "DataGrid", "CssBaseline"],
         answer: 0,
         explanation: "По маппингу из лекции: сообщение об успехе → Alert, подтверждение опасного действия → Dialog, компактный тег/метаданные → Chip."
       },
       {
         id: 2006, category: "frontend", subtopic: "fe_mui", part: "Frontend • MUI",
-        q: "Какой MUI-компонент используют для подтверждения необратимого удаления (risky decision)?",
+        q: "Which MUI component is used to confirm a permanent delete (risky decision)?",
         options: ["Dialog", "Chip", "Typography", "Alert", "Toolbar"],
         answer: 0,
         explanation: "Для рискованных решений (например, «Confirm a permanent delete») используют модальное окно Dialog."
@@ -367,21 +366,21 @@
     const FE_API_BASE = [
       {
         id: 2007, category: "frontend", subtopic: "fe_api", part: "Frontend • Fetch Mutations",
-        q: "Какой заголовок обязательно передавать в fetch() при отправке JSON-тела методом POST?",
+        q: "Which header must be sent with fetch() when sending a JSON body via POST?",
         options: ["\"Content-Type\": \"application/json\"", "\"Accept\": \"text/html\"", "\"Method\": \"POST\"", "\"Cache-Control\": \"no-cache\"", "\"Access-Control-Allow-Origin\": \"*\""],
         answer: 0,
         explanation: "Рецепт мутации в fetch: 1) выбрать method (POST/PUT/PATCH/DELETE), 2) указать Content-Type: application/json, 3) сериализовать body через JSON.stringify()."
       },
       {
         id: 2008, category: "frontend", subtopic: "fe_api", part: "Frontend • Fetch Mutations",
-        q: "Какая функция JavaScript превращает объект состояния в JSON-строку для передачи в body запроса fetch()?",
+        q: "Which JavaScript function converts a state object into a JSON string for the fetch() body?",
         options: ["JSON.stringify(object)", "JSON.parse(object)", "Object.keys(object)", "URLSearchParams(object)", "Array.from(object)"],
         answer: 0,
         explanation: "JSON.stringify(...) сериализует JS-объект в JSON-строку перед отправкой на сервер."
       },
       {
         id: 2009, category: "frontend", subtopic: "fe_api", part: "Frontend • GitHub REST API",
-        q: "При рендеринге списка репозиториев GitHub через repodata.map(repo => ...), что нужно передать в <tr>?",
+        q: "When rendering GitHub repositories with repodata.map(repo => ...), what should be passed to <tr>?",
         options: ["key={repo.id}", "id={repo.html_url}", "class={repo.full_name}", "ref={repo.id}", "value={repo}"],
         answer: 0,
         explanation: "При рендере списков через map() React требует уникальный стабильный атрибут key={repo.id}."
@@ -391,21 +390,21 @@
     const FE_QUERY_BASE = [
       {
         id: 2010, category: "frontend", subtopic: "fe_query", part: "Frontend • TanStack Query",
-        q: "Каким компонентом нужно обернуть <Carlist /> в App.tsx, чтобы работал контекст TanStack Query?",
+        q: "Which component must wrap <Carlist /> in App.tsx so TanStack Query context works?",
         options: ["<QueryClientProvider client={queryClient}>", "<BrowserRouter>", "<Snackbar>", "<DataGrid>", "<CssBaseline>"],
         answer: 0,
         explanation: "QueryClientProvider передаёт экземпляр QueryClient через контекст всем вложенным компонентам, использующим useQuery / useMutation."
       },
       {
         id: 2011, category: "frontend", subtopic: "fe_query", part: "Frontend • TanStack Query",
-        q: "Какой метод вызывают в onSuccess у useMutation (в AddCar.tsx), чтобы таблица автомобилей обновилась?",
+        q: "Which method is called in useMutation's onSuccess (in AddCar.tsx) to refresh the cars table?",
         options: ["queryClient.invalidateQueries([\"cars\"])", "window.location.reload()", "setCars([])", "axios.refresh()", "queryClient.deleteAll()"],
         answer: 0,
         explanation: "invalidateQueries помечает кэш по ключу [\"cars\"] как устаревший, и React Query автоматически перезапрашивает актуальный список."
       },
       {
         id: 2012, category: "frontend", subtopic: "fe_query", part: "Frontend • MUI DataGrid",
-        q: "Какой проп в MUI <DataGrid> задаёт уникальный ID каждой строки на основе HATEOAS-ссылки Spring Data REST?",
+        q: "Which prop on MUI <DataGrid> derives a unique row ID from a Spring Data REST HATEOAS self link?",
         options: ["getRowId={row => row._links.self.href}", "keyField=\"brand\"", "rowKey=\"index\"", "idExtractor={row => row.price}", "onRowClick={row => row.id}"],
         answer: 0,
         explanation: "В ответе Spring Data REST у машины нет поля id в корне, поэтому используют getRowId={row => row._links.self.href}."
@@ -415,98 +414,98 @@
     const FE_TESTING_BASE = [
       {
         id: 2013, category: "frontend", subtopic: "fe_testing", part: "Frontend • RTL & Vitest",
-        q: "Какой принцип лежит в основе React Testing Library (RTL)?",
-        options: ["Тестировать поведение, которое видит пользователь, а не внутреннюю реализацию", "Проверять напрямую component.state и CSS-классы вроде .MuiButton-root", "Тестировать только бэкенд SQL-запросы", "Никогда не использовать role и label в запросах", "Писать тесты только после релиза в продакшен"],
+        q: "What is the core philosophy of React Testing Library (RTL)?",
+        options: ["Test user-visible behavior rather than implementation details", "Directly assert component.state and CSS classes like .MuiButton-root", "Test only backend SQL queries", "Never use role or label queries", "Write tests only after production release"],
         answer: 0,
         explanation: "RTL проверяет интерфейс так, как им пользуется человек: по label (getByLabelText), role (getByRole) и видимому тексту (getByText)."
       },
       {
         id: 2014, category: "frontend", subtopic: "fe_testing", part: "Frontend • RTL & Vitest",
-        q: "Какой запрос RTL предпочтительнее для поиска кнопки «Add task» в форме?",
+        q: "Which RTL query is preferred for finding an 'Add task' button in a form?",
         options: ["screen.getByRole(\"button\", { name: /add task/i })", "document.querySelector(\".MuiButton-root\")", "wrapper.find(\"button#add\")", "screen.getByClass(\"add-btn\")", "expect(state.button).toBe(true)"],
         answer: 0,
         explanation: "getByRole(\"button\", { name: ... }) проверяет доступность и семантику так, как её воспринимает пользователь и скринридер."
       },
       {
         id: 2015, category: "frontend", subtopic: "fe_testing", part: "Frontend • RTL & Vitest",
-        q: "Что проверяет тест: expect(screen.getByText(/Car Shop/i)).toBeDefined()?",
-        options: ["Что текст заголовка «Car Shop» отрендерился на экране", "Что база данных MariaDB запущена", "Что файл CSS минифицирован", "Что JWT-токен подписан", "Что CORS разрешает порт 5173"],
+        q: "What does expect(screen.getByText(/Car Shop/i)).toBeDefined() verify?",
+        options: ["That the 'Car Shop' heading text rendered on screen", "That MariaDB is running", "That CSS is minified", "That the JWT is signed", "That CORS allows port 5173"],
         answer: 0,
         explanation: "После вызова render(<App />) объект screen позволяет найти элемент по тексту и убедиться, что заголовок присутствует."
       }
     ];
 
     const BE_SETUP_TOPICS = [
-      { q: "Для чего в Spring Boot используется стартер spring-boot-starter-web?", options: ["Для создания REST API и веб-приложений со встроенным сервером", "Только для подключения к MariaDB", "Для запуска тестов Vitest", "Для генерации CSS-тем"], answer: 0, explanation: "spring-boot-starter-web включает Spring MVC, Jackson и встроенный Tomcat." },
-      { q: "Какая команда Gradle запускает тесты и сборку JAR-архива без глобальной установки Gradle?", options: ["./gradlew build", "npm run build", "mvn deploy", "docker compose up"], answer: 0, explanation: "Gradle Wrapper (./gradlew) использует зафиксированную версию Gradle проекта." },
-      { q: "Где по умолчанию хранятся конфигурационные свойства Spring Boot?", options: ["src/main/resources/application.properties", "src/test/java/config.json", "public/env.js", "build/libs/settings.xml"], answer: 0, explanation: "Spring Boot автоматически читает application.properties или application.yml из classpath." },
-      { q: "Какой класс является точкой входа в Spring Boot приложении?", options: ["Класс с @SpringBootApplication и методом main", "Любой @RestController", "Интерфейс CrudRepository", "Файл build.gradle"], answer: 0, explanation: "SpringApplication.run(Application.class, args) запускает IoC-контейнер и встроенный сервер." },
-      { q: "Зачем нужен IoC-контейнер (Spring Context)?", options: ["Управляет жизненным циклом бинов и внедряет зависимости", "Рендерит React JSX", "Сжимает изображения", "Создаёт резервные копии ОС"], answer: 0, explanation: "Spring управляет созданием, связыванием и уничтожением бинов." }
+      { q: "What is the purpose of the spring-boot-starter-web dependency?", options: ["Build REST APIs and web apps with an embedded server", "Connect only to MariaDB", "Run Vitest unit tests", "Generate CSS themes"], answer: 0, explanation: "spring-boot-starter-web включает Spring MVC, Jackson и встроенный Tomcat." },
+      { q: "Which Gradle command runs tests and builds a JAR without a global Gradle install?", options: ["./gradlew build", "npm run build", "mvn deploy", "docker compose up"], answer: 0, explanation: "Gradle Wrapper (./gradlew) использует зафиксированную версию Gradle проекта." },
+      { q: "Where are default Spring Boot configuration properties stored?", options: ["src/main/resources/application.properties", "src/test/java/config.json", "public/env.js", "build/libs/settings.xml"], answer: 0, explanation: "Spring Boot автоматически читает application.properties или application.yml из classpath." },
+      { q: "Which class serves as the entry point of a Spring Boot application?", options: ["A class annotated with @SpringBootApplication and a main method", "Any @RestController", "A CrudRepository interface", "build.gradle"], answer: 0, explanation: "SpringApplication.run(Application.class, args) запускает IoC-контейнер и встроенный сервер." },
+      { q: "Why is the Spring IoC container (ApplicationContext) needed?", options: ["It manages bean lifecycles and injects dependencies", "It renders React JSX", "It compresses images", "It creates OS backups"], answer: 0, explanation: "Spring управляет созданием, связыванием и уничтожением бинов." }
     ];
 
     const BE_JPA_TOPICS = [
-      { q: "Какая аннотация задаёт связь «многие к одному» в JPA?", options: ["@ManyToOne", "@OneToMany", "@Transient", "@RestController"], answer: 0, explanation: "@ManyToOne обычно является владельцем связи и содержит внешний ключ." },
-      { q: "Какая аннотация указывает имя столбца внешнего ключа в таблице?", options: ["@JoinColumn", "@Table", "@Id", "@Service"], answer: 0, explanation: "@JoinColumn(name = \"owner_id\") задаёт имя FK-столбца." },
-      { q: "Что означает FetchType.LAZY для связанной сущности?", options: ["Загрузка по обращению в рамках открытого контекста персистентности", "Мгновенный JOIN при каждом SELECT", "Удаление родителя при удалении ребёнка", "Кэширование в localStorage"], answer: 0, explanation: "LAZY откладывает загрузку до момента обращения к свойству." },
-      { q: "Какой интерфейс Spring Data JPA даёт готовые CRUD-методы (findAll, save, deleteById)?", options: ["CrudRepository", "CommandLineRunner", "FilterChain", "WebMvcConfigurer"], answer: 0, explanation: "CrudRepository и JpaRepository избавляют от шаблонного кода доступа к данным." },
-      { q: "Что такое N+1 проблема в ORM?", options: ["1 запрос на список + N отдельных запросов на связанные сущности", "Переполнение стека при рекурсии", "Ошибка компиляции SQL", "Потеря транзакции при rollback"], answer: 0, explanation: "Решается через JOIN FETCH, @EntityGraph или batch fetching." }
+      { q: "Which annotation defines a many-to-one relationship in JPA?", options: ["@ManyToOne", "@OneToMany", "@Transient", "@RestController"], answer: 0, explanation: "@ManyToOne обычно является владельцем связи и содержит внешний ключ." },
+      { q: "Which annotation specifies the foreign key column name?", options: ["@JoinColumn", "@Table", "@Id", "@Service"], answer: 0, explanation: "@JoinColumn(name = \"owner_id\") задаёт имя FK-столбца." },
+      { q: "What does FetchType.LAZY mean for an association?", options: ["Loaded on demand within an active persistence context", "Immediate JOIN on every SELECT", "Deletes parent when child is deleted", "Cached in localStorage"], answer: 0, explanation: "LAZY откладывает загрузку до момента обращения к свойству." },
+      { q: "Which Spring Data JPA interface provides built-in CRUD methods (findAll, save, deleteById)?", options: ["CrudRepository", "CommandLineRunner", "FilterChain", "WebMvcConfigurer"], answer: 0, explanation: "CrudRepository и JpaRepository избавляют от шаблонного кода доступа к данным." },
+      { q: "What is the N+1 query problem in ORM?", options: ["1 list query plus N extra queries for associations", "Stack overflow during recursion", "SQL syntax compile error", "Transaction rollback data loss"], answer: 0, explanation: "Решается через JOIN FETCH, @EntityGraph или batch fetching." }
     ];
 
     const BE_REST_TOPICS = [
-      { q: "Какой HTTP-статус возвращают при успешном создании нового ресурса через POST?", options: ["201 Created", "204 No Content", "404 Not Found", "409 Conflict"], answer: 0, explanation: "201 Created сигнализирует об успешном создании ресурса." },
-      { q: "Какой метод HTTP считается идемпотентным и обычно используется для полного обновления?", options: ["PUT", "POST", "CONNECT", "TRACE"], answer: 0, explanation: "Повторный одинаковый PUT приводит к тому же состоянию ресурса." },
-      { q: "Для чего используется DTO (Data Transfer Object)?", options: ["Разделяет внешний контракт API и внутренние JPA-сущности", "Заменяет индекс в БД", "Ускоряет CSS-анимации", "Хранит пароли в открытом виде"], answer: 0, explanation: "DTO защищает от утечки лишних полей и циклических ссылок Jackson." },
-      { q: "Какая аннотация включает проверку DTO по Bean Validation в контроллере?", options: ["@Valid", "@Entity", "@Column", "@Async"], answer: 0, explanation: "@Valid запускает проверки вроде @NotBlank, @Email, @Min." },
-      { q: "Что такое OpenAPI 3 / Swagger в контексте Lab 3?", options: ["Спецификация и интерактивная документация REST API", "СУБД в памяти", "Линтер TypeScript", "Балансировщик нагрузки"], answer: 0, explanation: "OpenAPI 3 описывает эндпоинты, схемы запросов/ответов и коды ошибок." }
+      { q: "Which HTTP status code is returned when a new resource is created via POST?", options: ["201 Created", "204 No Content", "404 Not Found", "409 Conflict"], answer: 0, explanation: "201 Created сигнализирует об успешном создании ресурса." },
+      { q: "Which HTTP method is idempotent and commonly used for full replacement?", options: ["PUT", "POST", "CONNECT", "TRACE"], answer: 0, explanation: "Повторный одинаковый PUT приводит к тому же состоянию ресурса." },
+      { q: "What is a DTO (Data Transfer Object) used for?", options: ["Decoupling the external API contract from JPA entities", "Replacing database indexes", "Speeding up CSS animations", "Storing plaintext passwords"], answer: 0, explanation: "DTO защищает от утечки лишних полей и циклических ссылок Jackson." },
+      { q: "Which annotation triggers Bean Validation on a controller DTO?", options: ["@Valid", "@Entity", "@Column", "@Async"], answer: 0, explanation: "@Valid запускает проверки вроде @NotBlank, @Email, @Min." },
+      { q: "What is OpenAPI 3 / Swagger in the context of Lab 3?", options: ["Specification and interactive docs for a REST API", "An in-memory database", "A TypeScript linter", "A load balancer"], answer: 0, explanation: "OpenAPI 3 описывает эндпоинты, схемы запросов/ответов и коды ошибок." }
     ];
 
     const BE_SEC_DEPLOY_TOPICS = [
-      { q: "Какой кодировщик паролей рекомендуется в Spring Security?", options: ["BCryptPasswordEncoder", "Base64 encoder", "MD5 без соли", "PlainText"], answer: 0, explanation: "BCrypt использует соль и адаптивную стоимость для защиты паролей." },
-      { q: "Где клиент обычно передаёт JWT-токен при обращении к защищённому REST API?", options: ["В заголовке Authorization: Bearer <token>", "В теле GET-запроса", "В CSS-переменной", "В имени файла"], answer: 0, explanation: "Схема Bearer в заголовке Authorization — стандарт для JWT." },
-      { q: "Зачем в Spring Security настраивают CORS для фронтенда на другом порту/домене?", options: ["Браузер блокирует кросс-доменные запросы без явного разрешения сервера", "Чтобы отключить HTTPS", "Чтобы ускорить SQL-индексы", "Чтобы обойти аутентификацию"], answer: 0, explanation: "CORS — политика браузера; сервер должен явно разрешить origin фронтенда." },
-      { q: "В чём главное преимущество Docker-контейнера при деплое бэкенда?", options: ["Одинаковое окружение от локальной машины до продакшена", "Не требует операционной системы на хосте", "Автоматически пишет unit-тесты", "Заменяет резервное копирование БД"], answer: 0, explanation: "Контейнер упаковывает приложение и зависимости вместе." },
-      { q: "Какой статус возвращает защищённый эндпоинт при отсутствии валидного токена?", options: ["401 Unauthorized", "200 OK", "302 Found", "418 I'm a teapot"], answer: 0, explanation: "401 указывает на проблему аутентификации." }
+      { q: "Which password encoder is recommended in Spring Security?", options: ["BCryptPasswordEncoder", "Base64 encoder", "Unsalted MD5", "PlainText"], answer: 0, explanation: "BCrypt использует соль и адаптивную стоимость для защиты паролей." },
+      { q: "Where does a client usually send a JWT to a protected REST API?", options: ["In the Authorization: Bearer <token> header", "In a GET request body", "In a CSS variable", "In the filename"], answer: 0, explanation: "Схема Bearer в заголовке Authorization — стандарт для JWT." },
+      { q: "Why configure CORS in Spring Security for a frontend on another port/origin?", options: ["Browsers block cross-origin requests without explicit server permission", "To disable HTTPS", "To speed up SQL indexes", "To bypass authentication"], answer: 0, explanation: "CORS — политика браузера; сервер должен явно разрешить origin фронтенда." },
+      { q: "What is the main advantage of deploying a backend in a Docker container?", options: ["Consistent environment from local dev to production", "No OS needed on the host", "Automatically writes unit tests", "Replaces database backups"], answer: 0, explanation: "Контейнер упаковывает приложение и зависимости вместе." },
+      { q: "Which status code does a protected endpoint return when no valid token is provided?", options: ["401 Unauthorized", "200 OK", "302 Found", "418 I'm a teapot"], answer: 0, explanation: "401 указывает на проблему аутентификации." }
     ];
 
     const FE_VITE_TOPICS = [
-      { q: "Зачем нужен React StrictMode в разработке?", options: ["Помогает выявлять небезопасные эффекты и побочные эффекты", "Минифицирует CSS", "Подключается к MariaDB", "Отключает TypeScript"], answer: 0, explanation: "StrictMode в dev-режиме дополнительно проверяет чистоту рендера и эффектов." },
-      { q: "Что делает массив зависимостей [] в useEffect?", options: ["Запускает эффект один раз при монтировании компонента", "Запускает эффект на каждом кадре анимации", "Запрещает обновление state", "Отменяет все fetch-запросы"], answer: 0, explanation: "Пустой массив зависимостей означает выполнение эффекта при mount (и cleanup при unmount)." },
-      { q: "В чём разница между props и state?", options: ["props передаются снаружи и неизменяемы в компоненте; state — локальное состояние", "state передаётся только через URL", "props нельзя передавать функциям", "Разницы нет"], answer: 0, explanation: "Компонент читает props и управляет своим state через setter." },
-      { q: "Какой оператор в ES6 удобно использовать для иммутабельного обновления объекта?", options: ["Spread-оператор { ...obj, field: value }", "delete obj.field", "window.assign()", "JSON.clear()"], answer: 0, explanation: "Spread создаёт новую ссылку, чтобы React увидел изменение." }
+      { q: "Why use React StrictMode during development?", options: ["Helps detect unsafe lifecycles and side effects", "Minifies CSS", "Connects to MariaDB", "Disables TypeScript"], answer: 0, explanation: "StrictMode в dev-режиме дополнительно проверяет чистоту рендера и эффектов." },
+      { q: "What does an empty dependency array [] do in useEffect?", options: ["Runs the effect once on mount", "Runs on every animation frame", "Prevents state updates", "Cancels all fetch calls"], answer: 0, explanation: "Пустой массив зависимостей означает выполнение эффекта при mount (и cleanup при unmount)." },
+      { q: "How do props differ from state?", options: ["props are passed from outside and read-only; state is local mutable data", "state is only passed in URLs", "props cannot be passed to functions", "There is no difference"], answer: 0, explanation: "Компонент читает props и управляет своим state через setter." },
+      { q: "Which ES6 syntax is convenient for immutable object updates?", options: ["Spread operator { ...obj, field: value }", "delete obj.field", "window.assign()", "JSON.clear()"], answer: 0, explanation: "Spread создаёт новую ссылку, чтобы React увидел изменение." }
     ];
 
     const FE_MUI_TOPICS = [
-      { q: "Какой компонент MUI нормализует базовые стили браузера?", options: ["CssBaseline", "DataGrid", "Tooltip", "Divider"], answer: 0, explanation: "CssBaseline работает как аналог reset/normalize для MUI." },
-      { q: "За что отвечает проп spacing у Stack или Grid в MUI?", options: ["Задаёт согласованные отступы между элементами по теме", "Меняет HTTP-метод", "Включает пагинацию", "Шифрует форму"], answer: 0, explanation: "spacing опирается на множитель темы (по умолчанию 8px)." },
-      { q: "Какой компонент MUI подходит для компактного тега, статуса или фильтра?", options: ["Chip", "Snackbar", "Drawer", "Modal"], answer: 0, explanation: "Chip отображает краткие метки и статусы." },
-      { q: "Зачем оборачивать приложение в ThemeProvider?", options: ["Чтобы задать единую палитру, типографику и токены темы", "Чтобы добавить React Router", "Чтобы создать SQL-миграцию", "Чтобы замокать fetch"], answer: 0, explanation: "ThemeProvider прокидывает тему через контекст." }
+      { q: "Which MUI component normalizes baseline browser styles?", options: ["CssBaseline", "DataGrid", "Tooltip", "Divider"], answer: 0, explanation: "CssBaseline работает как аналог reset/normalize для MUI." },
+      { q: "What does the spacing prop control on MUI Stack or Grid?", options: ["Consistent theme-based gaps between items", "HTTP request method", "Pagination page size", "Form encryption"], answer: 0, explanation: "spacing опирается на множитель темы (по умолчанию 8px)." },
+      { q: "Which MUI component fits a compact tag, status, or filter?", options: ["Chip", "Snackbar", "Drawer", "Modal"], answer: 0, explanation: "Chip отображает краткие метки и статусы." },
+      { q: "Why wrap an app in ThemeProvider?", options: ["To share a consistent palette, typography, and theme tokens", "To add React Router", "To generate SQL migrations", "To mock fetch"], answer: 0, explanation: "ThemeProvider прокидывает тему через контекст." }
     ];
 
     const FE_API_TOPICS = [
-      { q: "Какой метод HTTP используют для частичного обновления ресурса?", options: ["PATCH", "HEAD", "TRACE", "CONNECT"], answer: 0, explanation: "PATCH передаёт только изменённые поля." },
-      { q: "Что делает AbortController при размонтировании компонента с запросом?", options: ["Позволяет отменить незавершённый fetch-запрос", "Очищает localStorage", "Перезапускает Vite", "Удаляет cookie"], answer: 0, explanation: "signal от AbortController помогает избежать утечек и race conditions." },
-      { q: "Зачем использовать API-клиент / базовый URL из env?", options: ["Легко переключать dev/staging/prod без правки компонентов", "Чтобы скрыть токен от сервера", "Чтобы отключить JSON", "Чтобы ускорить CSS"], answer: 0, explanation: "Единая точка конфигурации упрощает поддержку и деплой." },
-      { q: "Что нужно проверить после await fetch(url) перед response.json()?", options: ["response.ok (статус 2xx)", "document.readyState", "navigator.onLine", "window.name"], answer: 0, explanation: "fetch не выбрасывает исключение при 404/500." }
+      { q: "Which HTTP method is used for partial updates of a resource?", options: ["PATCH", "HEAD", "TRACE", "CONNECT"], answer: 0, explanation: "PATCH передаёт только изменённые поля." },
+      { q: "What does AbortController help with when a component unmounts during a fetch?", options: ["Cancelling in-flight requests to avoid leaks and stale updates", "Clearing localStorage", "Restarting Vite", "Deleting cookies"], answer: 0, explanation: "signal от AbortController помогает избежать утечек и race conditions." },
+      { q: "Why centralize the API base URL in an env variable/client?", options: ["Easy switching between dev, staging, and prod", "Hides tokens from the server", "Disables JSON", "Speeds up CSS"], answer: 0, explanation: "Единая точка конфигурации упрощает поддержку и деплой." },
+      { q: "What should you check after await fetch(url) before response.json()?", options: ["response.ok (2xx status)", "document.readyState", "navigator.onLine", "window.name"], answer: 0, explanation: "fetch не выбрасывает исключение при 404/500." }
     ];
 
     const FE_QUERY_TOPICS = [
-      { q: "Какую задачу решает TanStack Query (React Query)?", options: ["Кэширование, синхронизация, refetch и статусы серверного состояния", "Рисование векторных иконок", "Компиляция Java", "Настройка файрвола AWS"], answer: 0, explanation: "TanStack Query управляет загрузкой, кэшем и инвалидацией серверных данных." },
-      { q: "Что делает staleTime в useQuery?", options: ["Задаёт время, в течение которого данные считаются свежими без фонового refetch", "Задаёт таймаут TCP-соединения", "Ограничивает число строк в DataGrid", "Удаляет кэш при клике"], answer: 0, explanation: "staleTime определяет порог актуальности кэша." },
-      { q: "Зачем в DataGrid настраивать columns?", options: ["Описывают поля, заголовки, ширину и кастомный рендер ячеек", "Подключают драйвер MariaDB", "Задают CORS-заголовки", "Создают JWT"], answer: 0, explanation: "Массив columns определяет структуру таблицы." },
-      { q: "Какой хук TanStack Query используют для POST/PUT/DELETE?", options: ["useMutation", "useMemo", "useRef", "useLayoutEffect"], answer: 0, explanation: "useMutation предназначен для изменений данных на сервере." }
+      { q: "Which problem does TanStack Query (React Query) solve?", options: ["Caching, syncing, refetching, and server-state statuses", "Drawing vector icons", "Compiling Java", "Configuring AWS firewalls"], answer: 0, explanation: "TanStack Query управляет загрузкой, кэшем и инвалидацией серверных данных." },
+      { q: "What does staleTime control in useQuery?", options: ["How long data stays fresh before background refetching", "TCP connection timeout", "Max rows in DataGrid", "Clearing cache on click"], answer: 0, explanation: "staleTime определяет порог актуальности кэша." },
+      { q: "Why configure columns in DataGrid?", options: ["Define fields, headers, widths, and custom cell renderers", "Attach the MariaDB driver", "Set CORS headers", "Create JWTs"], answer: 0, explanation: "Массив columns определяет структуру таблицы." },
+      { q: "Which TanStack Query hook is used for POST/PUT/DELETE mutations?", options: ["useMutation", "useMemo", "useRef", "useLayoutEffect"], answer: 0, explanation: "useMutation предназначен для изменений данных на сервере." }
     ];
 
     const FE_TESTING_TOPICS = [
-      { q: "Какой запрос RTL используют, когда элемента может НЕ быть в DOM?", options: ["queryByText / queryByRole", "getByText", "findAllByTestId", "waitForElement"], answer: 0, explanation: "queryBy* возвращает null вместо выброса ошибки, если элемент отсутствует." },
-      { q: "Какой запрос RTL подходит для проверки появления элемента после async-запроса?", options: ["findByRole / findByText", "getByClassName", "querySelector", "innerHTML"], answer: 0, explanation: "findBy* сочетает запрос и ожидание (waitFor)." },
-      { q: "Зачем в тестах используют userEvent вместо fireEvent?", options: ["Точнее имитирует реальные действия пользователя (фокус, ввод, клики)", "Работает без DOM", "Не требует Vitest", "Автоматически деплоит на Netlify"], answer: 0, explanation: "userEvent воспроизводит последовательность нативных событий ближе к браузеру." },
-      { q: "Какой блок группирует связанные тест-кейсы в Vitest/Jest?", options: ["describe(...)", "SELECT ...", "@Entity", "useEffect"], answer: 0, explanation: "describe объединяет логически связанные test/it блоки." }
+      { q: "Which RTL query is used when an element may NOT be in the DOM?", options: ["queryByText / queryByRole", "getByText", "findAllByTestId", "waitForElement"], answer: 0, explanation: "queryBy* возвращает null вместо выброса ошибки, если элемент отсутствует." },
+      { q: "Which RTL query suits asserting an element that appears asynchronously?", options: ["findByRole / findByText", "getByClassName", "querySelector", "innerHTML"], answer: 0, explanation: "findBy* сочетает запрос и ожидание (waitFor)." },
+      { q: "Why prefer userEvent over fireEvent in tests?", options: ["Simulates realistic user interactions (focus, typing, clicks)", "Runs without a DOM", "Does not require Vitest", "Deploys to Netlify automatically"], answer: 0, explanation: "userEvent воспроизводит последовательность нативных событий ближе к браузеру." },
+      { q: "Which block groups related test cases in Vitest/Jest?", options: ["describe(...)", "SELECT ...", "@Entity", "useEffect"], answer: 0, explanation: "describe объединяет логически связанные test/it блоки." }
     ];
 
     const MATERIAL_QUESTIONS = [
       ...makeTopicQuestions("backend", "be_setup", "Backend • Lab 1", BE_SETUP_BASE, 25, BE_SETUP_TOPICS),
       ...makeTopicQuestions("backend", "be_jpa", "Backend • Lab 2", BE_JPA_BASE, 25, BE_JPA_TOPICS),
-      ...makeTopicQuestions("backend", "be_rest", "Backend • REST & Слои", BE_REST_BASE, 25, BE_REST_TOPICS),
+      ...makeTopicQuestions("backend", "be_rest", "Backend • REST & Layers", BE_REST_BASE, 25, BE_REST_TOPICS),
       ...makeTopicQuestions("backend", "be_sec_deploy", "Backend • Lab 4, 15", BE_SEC_DEPLOY_BASE, 25, BE_SEC_DEPLOY_TOPICS),
       ...makeTopicQuestions("frontend", "fe_vite", "Frontend • Vite & React", FE_VITE_BASE, 20, FE_VITE_TOPICS),
       ...makeTopicQuestions("frontend", "fe_mui", "Frontend • MUI", FE_MUI_BASE, 20, FE_MUI_TOPICS),
